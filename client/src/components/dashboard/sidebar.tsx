@@ -10,7 +10,7 @@ import type { TFunction } from 'i18next'; // Import TFunction type for prop typi
 
 export const Sidebar = () => {
   return (
-    <aside className="bg-white text-black border-r border-gray-200 w-[280px] min-h-screen hidden lg:block">
+    <aside className="bg-white text-black border-r border-gray-200 w-[280px] h-screen hidden lg:block">
       {SidebarContent()}
     </aside>
   );

@@ -11,19 +11,21 @@ import { PricingSection } from "@/components/pricing-section";
 export default function Home() {
 
   // Restore handleUpgrade logic if needed
-  /*
-  const handleUpgrade = async () => {
-    try {
-      const response = await api.get("/payments/create-checkout-session");
-      const stripe = await stripePromise;
-      await stripe?.redirectToCheckout({
-        sessionId: response.data.sessionId,
-      });
-    } catch (error) {
-      console.error(error);
-    }
-  };
-  */
+  // const handleUpgrade = async () => {
+  //   try {
+  //     const response = await api.get("/payments/create-checkout-session");
+  //     const stripe = await stripePromise;
+  //     await stripe?.redirectToCheckout({
+  //       sessionId: response.data.sessionId,
+  //     });
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // };
+  // Restore button if handleUpgrade is used
+  // return (
+  //   <Button onClick={handleUpgrade}>Upgrade</Button>
+  // );
 
   return (
     <>

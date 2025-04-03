@@ -1,32 +1,32 @@
 "use client";
 
-import ContractAnalysisResults from "@/components/analysis/contract-analysis-results";
+import DocumentAnalysisResults from "@/components/analysis/document-analysis-results";
 import { useCurrentUser } from "@/hooks/use-current-user";
-import { ContractAnalysis } from "@/interfaces/contract.interface";
+import { DocumentAnalysis } from "@/interfaces/document.interface";
 import { api } from "@/lib/api";
 import { notFound } from "next/navigation";
 import { useEffect, useState } from "react";
 
-interface IContractResultsProps {
-  contractId: string;
+interface IDocumentResultsProps {
+  documentId: string;
 }
 
-export default function ContractResults({ contractId }: IContractResultsProps) {
+export default function DocumentResults({ documentId }: IDocumentResultsProps) {
   const { user } = useCurrentUser();
-  const [analysisResults, setAnalysisResults] = useState<ContractAnalysis>();
+  const [analysisResults, setAnalysisResults] = useState<DocumentAnalysis>();
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<boolean>(false);
 
   useEffect(() => {
     if (user) {
-      fetchAnalysisResults(contractId);
+      fetchAnalysisResults(documentId);
     }
   }, [user]);
 
   const fetchAnalysisResults = async (id: string) => {
     try {
       setLoading(true);
-      const response = await api.get(`/contracts/contract/${id}`);
+      const response = await api.get(`/documents/document/${id}`);
       setAnalysisResults(response.data);
       console.log(response.data);
       setError(false);
@@ -47,8 +47,8 @@ export default function ContractResults({ contractId }: IContractResultsProps) {
   }
 
   return (
-    <ContractAnalysisResults
-      contractId={contractId}
+    <DocumentAnalysisResults
+      documentId={documentId}
       analysisResults={analysisResults}
       isActive={true}
       onUpgrade={function (): void {

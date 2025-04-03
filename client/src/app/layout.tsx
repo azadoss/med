@@ -20,14 +20,10 @@ const geistMono = localFont({
   weight: "100 900",
 });
 
-// Remove generateStaticParams
-// export async function generateStaticParams() {
-//   return [{ locale: 'en' }, { locale: 'ru' }, { locale: 'kk' }];
-// }
 
 export const metadata: Metadata = {
-  title: "Contract Analysis",
-  description: "Analyze your contracts easily.",
+  title: "Medical Data Analysis",
+  description: "Analyze your mediclal results easily.",
 };
 
 // RootLayout no longer receives locale param

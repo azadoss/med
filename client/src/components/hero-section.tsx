@@ -20,12 +20,12 @@ const features = [
   {
     title: "AI-powered Analysis",
     description:
-      "Leverage advanced AI to analyze contracts quickly and accurately.",
+      "Leverage advanced AI to analyze documents quickly and accurately.",
     icon: FileSearch,
   },
   {
-    title: "Risk Identification",
-    description: "Spot potential risks and opportunities in your contracts.",
+    title: "Concern Identification",
+    description: "Spot potential concerns and reassurances in your documents.",
     icon: ShieldCheck,
   },
   {
@@ -39,13 +39,13 @@ const features = [
     icon: PiggyBank,
   },
   {
-    title: "Improved Compliance",
-    description: "Ensure your contracts meet all regulatory requirements.",
+    title: "Improved Consistency",
+    description: "Ensure your documents meet all regulatory requirements.",
     icon: Scale,
   },
   {
     title: "Faster Turnaround",
-    description: "Complete contract reviews in minutes instead of hours.",
+    description: "Complete document reviews in minutes instead of hours.",
     icon: Zap,
   },
 ];
@@ -59,7 +59,7 @@ export function HeroSection() {
     <section className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-b from-background to-background/80">
       <div className="container px-4 md:px-6 flex flex-col items-center max-w-6xl mx-auto">
         {/* <Link
-          href={"/dashboard/results"}
+          href={"/dashboard"}
           className={cn(
             buttonVariants({ variant: "outline", size: "sm" }),
             "px-4 py-2 mb-4 rounded-full hidden md:flex"

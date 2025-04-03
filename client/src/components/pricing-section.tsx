@@ -40,51 +40,51 @@ export function PricingSection() {
       <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
         <PricingCard
           title="Basic"
-          description="For comprehensive contract analysis"
+          description="For comprehensive document analysis"
           price="Free"
           period="/lifetime"
           features={[
-            "Advanced contract analysis",
+            "Advanced document analysis",
             "Unlimited projects",
-            "Chat with your contract",
-            "10+ risks with severity levels",
-            "10+ opportunities with impact levels",
-            "Comprehensive contract summary",
+            "Chat with your document",
+            "10+ concerns with severity levels",
+            "10+ reassurances with impact levels",
+            "Comprehensive document summary",
             "Improvement recommendations",
-            "Key clauses identification",
-            "Legal compliance assessment",
+            "Key findings identification",
+            "Legal consistency assessment",
             "Negotiation points",
-            "Contract duration analysis",
+            "Document duration analysis",
             "Termination conditions summary",
             "Compensation structure breakdown",
             "Performance metrics identification",
-            "Intellectual property clause summary",
+            "Intellectual property finding summary",
           ]}
           buttonText="Upgrade"
           onButtonClick={handleUpgrade}
         />
         <PricingCard
           title="Premium"
-          description="For comprehensive contract analysis"
+          description="For comprehensive document analysis"
           price="$100"
           highlight
           period="/lifetime"
           features={[
-            "Advanced contract analysis",
+            "Advanced document analysis",
             "Unlimited projects",
-            "Chat with your contract",
-            "10+ risks with severity levels",
-            "10+ opportunities with impact levels",
-            "Comprehensive contract summary",
+            "Chat with your document",
+            "10+ concerns with severity levels",
+            "10+ reassurances with impact levels",
+            "Comprehensive document summary",
             "Improvement recommendations",
-            "Key clauses identification",
-            "Legal compliance assessment",
+            "Key findings identification",
+            "Legal consistency assessment",
             "Negotiation points",
-            "Contract duration analysis",
+            "Document duration analysis",
             "Termination conditions summary",
             "Compensation structure breakdown",
             "Performance metrics identification",
-            "Intellectual property clause summary",
+            "Intellectual property finding summary",
           ]}
           buttonText="Upgrade"
           onButtonClick={handleUpgrade}

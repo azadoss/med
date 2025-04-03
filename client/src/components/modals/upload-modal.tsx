@@ -7,12 +7,12 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { api } from "@/lib/api";
-import { useContractStore } from "@/store/zustand";
+import { useDocumentStore } from "@/store/zustand";
 import { useMutation } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { AnimatePresence, motion } from "framer-motion";
-import { Brain, FileText, Loader2, Sparkles, Trash } from "lucide-react";
+import { Dna, FileText, Loader2, Sparkles, Trash } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
@@ -29,7 +29,7 @@ export function UploadModal({
   onClose,
   onUploadComplete,
 }: IUploadModalProps) {
-  const { setAnalysisResults } = useContractStore();
+  const { setAnalysisResults } = useDocumentStore();
   const router = useRouter();
 
   const [detectedType, setDetectedType] = useState<string | null>(null);
@@ -39,13 +39,13 @@ export function UploadModal({
     "upload" | "detecting" | "confirm" | "processing" | "done"
   >("upload");
 
-  const { mutate: detectContractType } = useMutation({
+  const { mutate: detectDocumentType } = useMutation({
     mutationFn: async (file: File) => {
       const formData = new FormData();
-      formData.append("contract", file);
+      formData.append("document", file);
 
       const response = await api.post<{ detectedType: string }>(
-        `/contracts/detect-type`,
+        `/documents/detect-type`,
         formData,
         {
           headers: {
@@ -63,24 +63,18 @@ export function UploadModal({
     },
     onError: (error) => {
       console.error(error);
-      setError("Failed to detect contract type");
+      setError("Failed to detect document type");
       setStep("upload");
     },
   });
 
   const { mutate: uploadFile, isPending: isProcessing } = useMutation({
-    mutationFn: async ({
-      file,
-      contractType,
-    }: {
-      file: File;
-      contractType: string;
-    }) => {
+    mutationFn: async ({ file, docType }: { file: File; docType: string }) => {
       const formData = new FormData();
-      formData.append("contract", file);
-      formData.append("contractType", contractType);
+      formData.append("document", file);
+      formData.append("docType", docType);
 
-      const response = await api.post(`/contracts/analyze`, formData, {
+      const response = await api.post(`/documents/analyze`, formData, {
         headers: {
           "Content-Type": "multipart/form-data",
         },
@@ -96,7 +90,7 @@ export function UploadModal({
     },
     onError: (error) => {
       console.error(error);
-      setError("Failed to upload contract");
+      setError("Failed to upload document");
       setStep("upload");
     },
   });
@@ -115,6 +109,19 @@ export function UploadModal({
     onDrop,
     accept: {
       "application/pdf": [".pdf"],
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
+        [".docx"],
+      "application/msword": [".doc"],
+      "application/vnd.ms-excel": [".xls"],
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [
+        ".xlsx",
+      ],
+      "text/plain": [".txt"],
+      "application/vnd.google-apps.document": ["Google Docs"],
+      "application/vnd.google-apps.spreadsheet": ["Google Sheets"],
+      "text/csv": [".csv"],
+      "image/png": [".png"],
+      "image/jpeg": [".jpeg", ".jpg"],
     },
     maxFiles: 1,
     multiple: false,
@@ -123,14 +130,14 @@ export function UploadModal({
   const handleFileUpload = () => {
     if (files.length > 0) {
       setStep("detecting");
-      detectContractType(files[0]);
+      detectDocumentType(files[0]);
     }
   };
 
-  const handleAnalyzeContract = () => {
+  const handleAnalyzeDocument = () => {
     if (files.length > 0 && detectedType) {
       setStep("processing");
-      uploadFile({ file: files[0], contractType: detectedType });
+      uploadFile({ file: files[0], docType: detectedType });
     }
   };
 
@@ -190,7 +197,7 @@ export function UploadModal({
               {files.length > 0 && !isProcessing && (
                 <Button className="mt-4 w-full mb-4" onClick={handleFileUpload}>
                   <Sparkles className="mr-2 size-4" />
-                  Analyze Contract With AI
+                  Analyze With AI
                 </Button>
               )}
             </motion.div>
@@ -203,7 +210,7 @@ export function UploadModal({
             <motion.div className="flex flex-col items-center justify-center py-8">
               <Loader2 className="size-16 animate-spin text-primary" />
               <p className="mt-4 text-lg font-semibold">
-                Detecting contract type...
+                Detecting document type...
               </p>
             </motion.div>
           </AnimatePresence>
@@ -215,14 +222,14 @@ export function UploadModal({
             <motion.div>
               <div className="flex flex-col space-y-4 mb-4">
                 <p>
-                  We have detected the following contract type:
+                  We have detected the following document type:
                   <span className="font-semibold"> {detectedType}</span>
                 </p>
-                <p>Would you like to analyze this contract with our AI?</p>
+                <p>Would you like to analyze this document with AI?</p>
               </div>
               <div className="flex space-x-4">
-                <Button onClick={handleAnalyzeContract}>
-                  Yes, I want to analyze it
+                <Button onClick={handleAnalyzeDocument}>
+                  Yes, analyze it
                 </Button>
                 <Button
                   onClick={() => setStep("upload")}
@@ -256,7 +263,7 @@ export function UploadModal({
                   ease: "easeInOut",
                 }}
               >
-                <Brain className="size-20 text-primary" />
+                <Dna className="size-20 text-primary" />
               </motion.div>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
@@ -264,7 +271,7 @@ export function UploadModal({
                 transition={{ delay: 0.5 }}
                 className="mt-6 text-lg font-semibold text-gray-700"
               >
-                AI is analyzing your contract...
+                Analyzing...
               </motion.p>
               <motion.p
                 initial={{ opacity: 0 }}
@@ -298,7 +305,7 @@ export function UploadModal({
               <Alert className="mt-4">
                 <AlertTitle>Analysis completed</AlertTitle>
                 <AlertDescription>
-                  Your contract has been analyzed. you can now view the results
+                  Your document has been analyzed. You can now view the results
                 </AlertDescription>
               </Alert>
 

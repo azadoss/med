@@ -13,8 +13,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { UploadModal } from "@/components/modals/upload-modal";
 
-// This page now receives locale params
-export default function PaymentCancel({ params }: { params: { locale: string } }) {
+export default function PaymentSuccess() {
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
 
   return (
@@ -23,22 +22,19 @@ export default function PaymentCancel({ params }: { params: { locale: string } }
         <Card className="w-full max-w-md">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-primary">
-              Payment was Cancelled {/* TODO: Translate */}
+              Payment Successful
             </CardTitle>
-            <CardDescription>
-              Something went wrong with your payment. {/* TODO: Translate */}
-            </CardDescription>
+            <CardDescription>Thank you for your payment.</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              <p>To receive your analysis, you need to upload a PDF.</p> {/* TODO: Translate */}
+              <p>To recieive your analysis, you need to upload your file.</p>
               <div className="bg-blue-50 border-l-4 border-blue-500 p-4">
                 <div className="flex items-center">
                   <p className="text-sm text-blue-700 text-left">
-                    <strong>Note:</strong> {/* TODO: Translate */}
+                    <strong>Note:</strong>
                     <br />
-                    Your payment was cancelled. Please contact our support team
-                    if you need any help. {/* TODO: Translate */}
+                    You can upload your document in PDF, Text, Spreadsheets or Image format.
                   </p>
                 </div>
               </div>
@@ -50,11 +46,10 @@ export default function PaymentCancel({ params }: { params: { locale: string } }
                 onClick={() => setIsUploadModalOpen(true)}
                 className="w-full"
               >
-                Upload for Full Analysis {/* TODO: Translate */}
+                Upload for Full Analysis
               </Button>
               <Button className="w-full" asChild variant="outline">
-                {/* Update link to include locale */}
-                <Link href={`/${params.locale}/dashboard`}>Go to Dashboard</Link> {/* TODO: Translate */}
+                <Link href="/dashboard">Go to Dashboard</Link>
               </Button>
             </div>
           </CardFooter>

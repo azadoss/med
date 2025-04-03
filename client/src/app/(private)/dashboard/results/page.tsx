@@ -1,16 +1,16 @@
 "use client";
 
-import ContractAnalysisResults from "@/components/analysis/contract-analysis-results";
+import DocumentAnalysisResults from "@/components/analysis/document-analysis-results";
 import EmptyState from "@/components/analysis/empty-state";
 import { useSubscription } from "@/hooks/use-subscription";
 import { api } from "@/lib/api";
 import stripePromise from "@/lib/stripe";
-import { useContractStore } from "@/store/zustand";
+import { useDocumentStore } from "@/store/zustand";
 import { toast } from "sonner";
 
 // Page no longer receives locale param
-export default function ContractResultsPage() {
-  const analysisResults = useContractStore((state) => state.analysisrResults);
+export default function DocumentResultsPage() {
+  const analysisResults = useDocumentStore((state) => state.analysisrResults);
 
   const {
     subscriptionStatus,
@@ -50,8 +50,8 @@ export default function ContractResultsPage() {
   }
 
   return (
-    <ContractAnalysisResults
-      contractId={analysisResults._id}
+    <DocumentAnalysisResults
+      documentId={analysisResults._id}
       isActive={isActive}
       analysisResults={analysisResults}
       onUpgrade={handleUpgrade}

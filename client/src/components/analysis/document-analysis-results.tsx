@@ -1,4 +1,4 @@
-import { ContractAnalysis } from "@/interfaces/contract.interface";
+import { DocumentAnalysis } from "@/interfaces/document.interface";
 import { ReactNode, useState } from "react";
 import {
   Card,
@@ -16,34 +16,34 @@ import { Button } from "../ui/button";
 import { Accordion, AccordionItem, AccordionTrigger } from "../ui/accordion";
 import { AccordionContent } from "@radix-ui/react-accordion";
 
-interface IContractAnalysisResultsProps {
-  analysisResults: ContractAnalysis;
+interface IDocumentAnalysisResultsProps {
+  analysisResults: DocumentAnalysis;
   isActive: boolean;
-  contractId: string;
+  documentId: string;
   onUpgrade: () => void;
 }
 
-export default function ContractAnalysisResults({
+export default function DocumentAnalysisResults({
   analysisResults,
   isActive,
   onUpgrade,
-}: IContractAnalysisResultsProps) {
-  const [activeTab, setActiveTab] = useState("summary");
+}: IDocumentAnalysisResultsProps) {
+  const [activeTab, setActiveTab] = useState("concerns");
 
   if (!analysisResults) {
     return <div>No results</div>;
   }
 
-  const getScore = () => {
-    const score = analysisResults.overallScore; //analysisResults.overallScore ||
-    if (score > 70)
-      return { icon: ArrowUp, color: "text-green-500", text: "Good" };
-    if (score < 50)
-      return { icon: ArrowDown, color: "text-red-500", text: "Bad" };
-    return { icon: Minus, color: "text-yellow-500", text: "Average" };
-  };
+  // const getScore = () => {
+  //   const score = analysisResults.overallScore; //analysisResults.overallScore ||
+  //   if (score > 70)
+  //     return { icon: ArrowUp, color: "text-green-500", text: "Good" };
+  //   if (score < 50)
+  //     return { icon: ArrowDown, color: "text-red-500", text: "Bad" };
+  //   return { icon: Minus, color: "text-yellow-500", text: "Average" };
+  // };
 
-  const scoreTrend = getScore();
+  // const scoreTrend = getScore();
 
   const getSeverityColor = (severity: string) => {
     switch (severity) {
@@ -67,20 +67,20 @@ export default function ContractAnalysisResults({
     }
   };
 
-  const renderRisksAndOpportunities = (
+  const renderConcernsAndReassurances = (
     items: Array<{
-      risk?: string;
-      opportunity?: string;
+      concern?: string;
+      reassurance?: string;
       explanation?: string;
       severity?: string;
       impact?: string;
     }>,
-    type: "risks" | "opportunities"
+    type: "concerns" | "reassurances"
   ) => {
     const displayItems = isActive ? items : items.slice(0, 3);
     const fakeItems = {
-      risk: type === "risks" ? "Hidden Risk" : undefined,
-      opportunity: type === "opportunities" ? "Hidden Opportunity" : undefined,
+      concern: type === "concerns" ? "Hidden Concern" : undefined,
+      reassurance: type === "reassurances" ? "Hidden Reassurance" : undefined,
       explanation: "Hidden Explanation",
       severity: "low",
       impact: "low",
@@ -98,12 +98,12 @@ export default function ContractAnalysisResults({
           >
             <div className="flex justify-between items-start mb-2">
               <span className="font-semibold text-lg">
-                {type === "risks" ? item.risk : item.opportunity}
+                {type === "concerns" ? item.concern : item.reassurance}
               </span>
               {(item.severity || item.impact) && (
                 <Badge
                   className={
-                    type === "risks"
+                    type === "concerns"
                       ? getSeverityColor(item.severity!)
                       : getImpactColor(item.impact!)
                   }
@@ -113,7 +113,7 @@ export default function ContractAnalysisResults({
               )}
             </div>
             <p className="mt-2 text-gray-600">
-              {type === "risks" ? item.explanation : item.explanation}
+              {type === "concerns" ? item.explanation : item.explanation}
             </p>
           </motion.li>
         ))}
@@ -126,7 +126,9 @@ export default function ContractAnalysisResults({
           >
             <div className="flex justify-between items-start mb-2">
               <span className="font-semibold text-lg">
-                {type === "risks" ? fakeItems.risk : fakeItems.opportunity}
+                {type === "concerns"
+                  ? fakeItems.concern
+                  : fakeItems.reassurance}
               </span>
               <Badge>
                 {(fakeItems.severity || fakeItems.impact)?.toUpperCase()}
@@ -147,7 +149,7 @@ export default function ContractAnalysisResults({
       <div className="relative">
         <div className="absolute inset-0 bg-white/50 backdrop-blur-sm z-50 flex items-center justify-center">
           <Button onClick={onUpgrade} variant={"outline"}>
-            Upgrade to Premium
+            Upgrade to Premium{/* TODO Translate */}
           </Button>
         </div>
         <div className="opacity-50">{content}</div>
@@ -156,51 +158,34 @@ export default function ContractAnalysisResults({
   };
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold">Analysis Results</h1>
-        <div className="flex space-x-2">{/* ASK AI BUTTON */}</div>
-      </div>
-
-      <Card className="mb-6">
+    <div className="container mx-auto px-4">
+      <Card className="ring-0 border-0 focus-visible:ring-offset-0 focus-visible:ring-0">
         <CardHeader>
-          <CardTitle>Overal Contract Score</CardTitle>
+          <CardTitle>Analysis Results{/* TODO Translate */}</CardTitle>
           <CardDescription>
-            Based on risks and opportunities identified
+            Based on concerns and reassurances identified{/* TODO Translate */}
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center justify-between">
+          <div className="flex justify-between">
             <div className="w-1/2">
-              <div className="flex items-center space-x-4 mb-4">
-                <div className="text-4xl font-bold">
-                  {analysisResults.overallScore ?? 0}
-                </div>
-                <div className={`flex items-center ${scoreTrend.color}`}>
-                  <scoreTrend.icon className="size-6 mr-1" />
-                  <span className="font-semibold">{scoreTrend.text}</span>
-                </div>
-              </div>
-              <div className="space-y-2">
-                <div className="flex justify-between text-sm">
-                  <span>Risk</span>
-                  <span>{100 - analysisResults.overallScore}%</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span>Opportunities</span>
-                  <span>{analysisResults.overallScore}%</span>
-                </div>
-              </div>
-              <p className="text-sm text-gray-600 mt-4">
-                This score represents the overall risk and opportunitys
-                identified in the contract.
+          <Card>
+            <CardHeader>
+              <CardTitle>Summary</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-md leading-relaxed">
+                {analysisResults.summary}
               </p>
+            </CardContent>
+          </Card>
             </div>
-
-            <div className="w-1/2 h-48 flex justify-center items-center">
+            <div className="w-1/2 flex justify-center items-center mb-8">
               <div className="w-full h-full max-w-xs">
                 <OverallScoreChart
                   overallScore={analysisResults.overallScore}
+                  docType={analysisResults.docType}
+                  createdAt={analysisResults.createdAt}
                 />
               </div>
             </div>
@@ -208,53 +193,45 @@ export default function ContractAnalysisResults({
         </CardContent>
       </Card>
 
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-6">
-        <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="summary">Summary</TabsTrigger>
-          <TabsTrigger value="risks">Risks</TabsTrigger>
-          <TabsTrigger value="opportunities">Opportunities</TabsTrigger>
+      <Card className="ring-0 border-0 focus-visible:ring-offset-0 focus-visible:ring-0">
+        <CardContent>
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-20">
+        <TabsList className="grid w-full grid-cols-3">
+          <TabsTrigger value="concerns">Concerns</TabsTrigger>
+          <TabsTrigger value="reassurances">Reassurances</TabsTrigger>
           <TabsTrigger value="details">Details</TabsTrigger>
         </TabsList>
-        <TabsContent value="summary">
+        <TabsContent value="concerns">
           <Card>
             <CardHeader>
-              <CardTitle>Contract Summary</CardTitle>
+              <CardTitle>Concerns</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-lg leading-relaxed">
-                {analysisResults.summary}
-              </p>
-            </CardContent>
-          </Card>
-        </TabsContent>
-        <TabsContent value="risks">
-          <Card>
-            <CardHeader>
-              <CardTitle>Risks</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {renderRisksAndOpportunities(analysisResults.risks, "risks")}
+              {renderConcernsAndReassurances(
+                analysisResults.concerns,
+                "concerns"
+              )}
               {!isActive && (
                 <p className="mt-4 text-center text-sm text-gray-500">
-                  Upgrade to Premium to see all risks
+                  Upgrade to Premium to see all concerns
                 </p>
               )}
             </CardContent>
           </Card>
         </TabsContent>
-        <TabsContent value="opportunities">
+        <TabsContent value="reassurances">
           <Card>
             <CardHeader>
-              <CardTitle>Opportunities</CardTitle>
+              <CardTitle>Reassurances</CardTitle>
             </CardHeader>
             <CardContent>
-              {renderRisksAndOpportunities(
-                analysisResults.opportunities,
-                "opportunities"
+              {renderConcernsAndReassurances(
+                analysisResults.reassurances,
+                "reassurances"
               )}
               {!isActive && (
                 <p className="mt-4 text-center text-sm text-gray-500">
-                  Upgrade to Premium to see all opportunities
+                  Upgrade to Premium to see all reassurances
                 </p>
               )}
             </CardContent>
@@ -265,13 +242,13 @@ export default function ContractAnalysisResults({
             <div className="grid md:grid-cols-2 gap-6">
               <Card>
                 <CardHeader>
-                  <CardTitle>Contract Details</CardTitle>
+                  <CardTitle>Document Details</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <ul className="space-y-2">
-                    {analysisResults.keyClauses?.map((keyClause, index) => (
+                    {analysisResults.keyFindings?.map((keyFinding, index) => (
                       <motion.li key={index} className="flex items-center">
-                        {keyClause}
+                        {keyFinding}
                       </motion.li>
                     ))}
                   </ul>
@@ -297,12 +274,12 @@ export default function ContractAnalysisResults({
           ) : (
             <Card>
               <CardHeader>
-                <CardTitle>Contract Details</CardTitle>
+                <CardTitle>Document Details</CardTitle>
               </CardHeader>
               <CardContent>
                 <p>
-                  Upgrade to Premium to see contract detailed analysis,
-                  including key clauses and recommendations.
+                  Upgrade to Premium to see document detailed analysis,
+                  including key findings and recommendations.
                 </p>
                 <Button
                   variant={"outline"}
@@ -316,43 +293,16 @@ export default function ContractAnalysisResults({
           )}
         </TabsContent>
       </Tabs>
-
-      <Accordion type="single" collapsible className="mb-6">
-        {renderPremiumAccordition(
-          <>
-            <AccordionItem value="contract-details">
-              <AccordionTrigger>Contract Details</AccordionTrigger>
-              <AccordionContent>
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div>
-                    <h3 className="font-semibold mb-2">
-                      Duration and Termination
-                    </h3>
-                    <p>{analysisResults.contractDuration}</p>
-                    <strong>Termination Conditions</strong>
-                    <p>{analysisResults.terminationConditions}</p>
-                  </div>
-                  <div>
-                    <h3 className="font-semibold mb-2">Legal Informatiob</h3>
-                    <p>
-                      <strong>Legal Compliance</strong>
-                      {analysisResults.legalCompliance}
-                    </p>
-                  </div>
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-          </>
-        )}
-      </Accordion>
+      </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle>Negotiation Points</CardTitle>
+          <CardTitle>Recommendations</CardTitle>
         </CardHeader>
         <CardContent>
           <ul className="grid md:grid-cols-2 gap-2">
-            {analysisResults.negotiationPoints?.map((point, index) => (
+            {analysisResults.recommendations?.map((point: string, index) => (
               <li className="flex items-center" key={index}>
                 {point}
               </li>
@@ -360,6 +310,33 @@ export default function ContractAnalysisResults({
           </ul>
         </CardContent>
       </Card>
+
+      <Accordion type="single" collapsible className="mb-6">
+                {renderPremiumAccordition(
+                  <>
+                    <AccordionItem value="document-details">
+                      <AccordionTrigger>Document Details</AccordionTrigger>
+                      <AccordionContent>
+                        <div className="grid md:grid-cols-2 gap-4">
+                          <div>
+                            {/* <h3 className="font-semibold mb-2">
+                      Duration and Termination
+                    </h3>
+                    <p>{analysisResults.relevantTimeline}</p> */}
+                            <strong>Points for Clarifications</strong>
+                            <p>{analysisResults.pointsForClarifications}</p>
+                          </div>
+                          <div>
+                            {/* <h3 className="font-semibold mb-2">Legal Informatiob</h3> */}
+                            <strong>Consistency</strong>
+                            <p>{analysisResults.dataConsistency}</p>
+                          </div>
+                        </div>
+                      </AccordionContent>
+                    </AccordionItem>
+                  </>
+                )}
+              </Accordion>
     </div>
   );
 }
