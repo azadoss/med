@@ -91,7 +91,7 @@ export const analyzeContract = async (req: Request, res: Response) => {
       contractType,
       ...(analysis as Partial<IContractAnalysis>),
       language: "en",
-      aiModel: "gemini-pro",
+      aiModel: "gemini-2.5-pro-exp-03-25",
     });
 
     res.json(savedAnalysis);

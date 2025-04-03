@@ -9,8 +9,11 @@ import {
   CardTitle,
 } from "./ui/card";
 import { Button } from "./ui/button";
+import { useTranslation } from "react-i18next"; // Re-import useTranslation
 
 export function PricingSection() {
+  const { t } = useTranslation(); // Use the hook again
+
   const handleUpgrade = async () => {
     try {
       const response = await api.get("/payments/create-checkout-session");
@@ -25,9 +28,11 @@ export function PricingSection() {
 
   return (
     <div className="container mx-auto px-4 py-16 bg-gradient-to-b from-background to-background/80">
+      {/* Apply translation to title */}
       <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl text-center">
-        Choose the plan that&apos;s right for you
+        {t("pricing_title")}
       </h2>
+      {/* TODO: Translate this paragraph */}
       <p className="text-lg text-muted-foreground mt-4 text-center max-w-3xl mx-auto">
         Select the perfect plan for your needs. Upgrade anytime to unlock
         premium features and support.

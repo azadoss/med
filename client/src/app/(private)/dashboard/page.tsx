@@ -5,6 +5,7 @@ import { UploadModal } from "@/components/modals/upload-modal";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 
+// Page no longer receives locale param
 export default function Dashboard() {
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
 

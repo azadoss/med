@@ -8,6 +8,7 @@ import stripePromise from "@/lib/stripe";
 import { useContractStore } from "@/store/zustand";
 import { toast } from "sonner";
 
+// Page no longer receives locale param
 export default function ContractResultsPage() {
   const analysisResults = useContractStore((state) => state.analysisrResults);
 
@@ -19,7 +20,7 @@ export default function ContractResultsPage() {
   } = useSubscription();
 
   if (!subscriptionStatus) {
-    return <div>Loading...</div>;
+    return <div>Loading...</div>; // TODO: Translate
   }
 
   const isActive = subscriptionStatus.status === "active";
@@ -34,16 +35,17 @@ export default function ContractResultsPage() {
           sessionId: response.data.sessionId,
         });
       } catch (error) {
-        toast.error("Please try again or login to your account");
+        toast.error("Please try again or login to your account"); // TODO: Translate
       } finally {
         setLoading(false);
       }
     } else {
-      toast.error("You are already a premium member");
+      toast.error("You are already a premium member"); // TODO: Translate
     }
   };
 
   if (!analysisResults) {
+    // TODO: Translate title/description
     return <EmptyState title="No Analysis" description="Please try again" />;
   }
 

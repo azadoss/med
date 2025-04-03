@@ -2,7 +2,7 @@ import redis from "../config/redis";
 import { getDocument } from "pdfjs-dist";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const AI_MODEL = "gemini-2.0-flash";
+const AI_MODEL = "gemini-2.5-pro-exp-03-25";
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!);
 const aiModel = genAI.getGenerativeModel({ model: AI_MODEL });
 
@@ -48,8 +48,8 @@ export const detectContractType = async (
   contractText: string
 ): Promise<string> => {
   const prompt = `
-    Analyze the following contract text and determine the type of contract it is.
-    Provide only the contract type as a single string (e.g., "Employment", "Non-Disclosure Agreement", "Sales", "Lease", etc.).
+    Analyze the following file document and determine the type of document it is.
+    Provide only the document type as a single string (e.g., "Blood Tests", "Lipid Panel", "Blood Glucose Tests", "Genetic Tests", etc.).
     Do not include any additional explanation or text.
 
     Contract text:

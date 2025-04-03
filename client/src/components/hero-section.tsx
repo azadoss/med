@@ -13,6 +13,8 @@ import {
 import Link from "next/link";
 import { Button, buttonVariants } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
+import { useTranslation } from "react-i18next"; // Re-import useTranslation
+import { useModalStore } from "@/store/zustand";
 
 const features = [
   {
@@ -49,11 +51,15 @@ const features = [
 ];
 
 export function HeroSection() {
+  const { t } = useTranslation(); // Use the hook again
+
+  const { openModal } = useModalStore();
+
   return (
     <section className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-b from-background to-background/80">
       <div className="container px-4 md:px-6 flex flex-col items-center max-w-6xl mx-auto">
-        <Link
-          href={"/dashboard"}
+        {/* <Link
+          href={"/dashboard/results"}
           className={cn(
             buttonVariants({ variant: "outline", size: "sm" }),
             "px-4 py-2 mb-4 rounded-full hidden md:flex"
@@ -62,32 +68,36 @@ export function HeroSection() {
           <span className="mr-3 hidden md:block">
             <Sparkles className="size-3.5" />
           </span>
-          Introducing Simple Metrics for your team
-        </Link>
+          Introducing
+        </Link> */}
         <div className="text-center mb-12 w-full">
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl xl:text-6xl/none bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary mb-4">
-            Revoltionzie Your Contracts
+          {/* Apply translation to title */}
+          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl xl:text-6xl/none bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/80 mb-4">
+            {t("hero_title")}
           </h1>
+          {/* Apply translation to subtitle */}
           <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-            Harness the power of AI to analyze, understand, and optimize your
-            contracts in no time.
+            {t("hero_subtitle")}
           </p>
+          {/* TODO: Translate buttons and features if needed */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+            {/* Revert button text - needs translation keys added first */}
             <Button
-              className="inline-flex items-center justify-center text-lg"
+              className="inline-flex items-center justify-center text-lg rounded-full py-7 px-10"
               size={"lg"}
+              onClick={() => openModal("connectAccountModal")}
             >
-              Get Started
-              <ArrowRight className="ml-2 size-5" />
+              {t("get_started")}
+              {/* <ArrowRight className="ml-2 size-5" /> */}
             </Button>
-            <Button
+            {/* <Button
               className="inline-flex items-center justify-center text-lg"
               size={"lg"}
               variant={"outline"}
             >
-              Learn More
+              {t("learn_more")}
               <Globe className="ml-2 size-5" />
-            </Button>
+            </Button> */}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full mb-12">

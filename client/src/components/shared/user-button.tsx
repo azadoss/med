@@ -13,6 +13,7 @@ import { Icons } from "./icons";
 import { logout } from "@/lib/api";
 import { useRouter } from "next/navigation";
 import { useModalStore } from "@/store/zustand";
+import { t } from "i18next";
 
 export function UserButton() {
   const router = useRouter();
@@ -70,7 +71,7 @@ export function UserButton() {
       ) : (
         <>
           <Button onClick={() => openModal("connectAccountModal")}>
-            Sign in
+            {t("sign_in")}
           </Button>
         </>
       )}
