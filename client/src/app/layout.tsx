@@ -21,10 +21,38 @@ const geistMono = localFont({
 });
 
 
-export const metadata: Metadata = {
-  title: "Medical Data Analysis",
-  description: "Analyze your mediclal results easily.",
-};
+// export const metadata: Metadata = {
+//   title: "Medical Data Analysis",
+//   description: "Analyze your mediclal results easily.",
+// };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: {
+      default: "Anamnes AI | Advanced Medical Data Analysis",
+      template: "%s | Anamnes AI"
+    },
+    description: "AI-powered medical data analysis platform providing instant insights for healthcare professionals and patients. HIPAA compliant, multi-language support.",
+    keywords: ["medical AI", "health analysis", "diagnostic tool", "medical data processing"],
+    alternates: {
+      canonical: "https://anamnesai.com",
+    },
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      url: "https://anamnesai.com",
+      siteName: "MediScan AI",
+      images: [{
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+      }]
+    },
+    verification: {
+      google: "your-google-verification-code",
+    }
+  };
+}
 
 // RootLayout no longer receives locale param
 export default function RootLayout({

@@ -33,8 +33,8 @@ export function PricingSection() {
         {t("pricing_title")}
       </h2>
       {/* TODO: Translate this paragraph */}
-      <p className="text-lg text-muted-foreground mb-3 text-center max-w-3xl mx-auto">
-        Upgrade anytime to unlock premium features.
+      <p className="text-lg text-muted-foreground mb-4 text-center max-w-3xl mx-auto">
+        {t("pricing_subtitle")}
       </p>
       <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
         <PricingCard
@@ -52,8 +52,8 @@ export function PricingSection() {
             "Improvement recommendations",
             "Key findings identification",
           ]}
-          buttonText={t("upgrade")}
-          onButtonClick={handleUpgrade}
+          buttonText=""
+          onButtonClick={() => {}}
         />
         <PricingCard
           title={t("plan_premium")}

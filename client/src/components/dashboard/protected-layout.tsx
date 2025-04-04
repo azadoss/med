@@ -12,6 +12,7 @@ import {
 import { Button } from "../ui/button";
 import Link from "next/link";
 import { useModalStore } from "@/store/zustand";
+import { t } from "i18next";
 
 export function ProtectedLayout({ children }: { children: React.ReactNode }) {
   const { user, isLoading } = useCurrentUser();
@@ -49,24 +50,24 @@ export default function AuthCard() {
         <div className="sm:w-3/4 p-4">
           <CardHeader className="space-y-1 px-0 pb-2">
             <CardTitle className="text-2xl font-bold">
-              Authentication required
+              {t("authentication_required")}
             </CardTitle>
             <CardDescription>
-              You need to be logged in to access this page.
+            {t("authentication_info")}
             </CardDescription>
           </CardHeader>
           <CardContent className="px-0 py-2">
             <div className="flex flex-col sm:flex-row gap-2">
+              <Link href={"/"} className="flex-1">
+                <Button className="w-full"variant={"outline"}>{t("back")}</Button>
+              </Link>
               <Button
                 onClick={() => openModal("connectAccountModal")}
                 className="flex-1"
-                variant={"outline"}
+                variant={"default"}
               >
-                Continue with Google
+                {t("google_auth")}
               </Button>
-              <Link href={"/"} className="flex-1">
-                <Button className="w-full">Back to Home</Button>
-              </Link>
             </div>
           </CardContent>
         </div>

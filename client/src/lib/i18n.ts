@@ -24,11 +24,11 @@ i18n
       loadPath: '/locales/{{lng}}/{{ns}}.json', // Path to translation files in the public directory
     },
     detection: {
-      order: ["localStorage", "navigator"],
+      order: ["cookie", "localStorage", "navigator"],
       lookupCookie: "i18next",
       lookupLocalStorage: "i18nextLng",
-      caches: ["cookie", "localStorage"],
-      cookieMinutes: 60 * 24 * 7,
+      caches: ["localStorage", "cookie"],
+      // cookieMinutes: 60 * 24 * 7,
     },
     /** Ensure resources are not reloaded on every component mount */
     react: {
