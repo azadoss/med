@@ -7,7 +7,6 @@ import {
   CardHeader,
   CardTitle,
 } from "../ui/card";
-import { ArrowDown, ArrowUp, Minus } from "lucide-react";
 import OverallScoreChart from "./chart";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import { motion } from "framer-motion";
@@ -33,17 +32,6 @@ export default function DocumentAnalysisResults({
   if (!analysisResults) {
     return <div>No results</div>;
   }
-
-  // const getScore = () => {
-  //   const score = analysisResults.overallScore; //analysisResults.overallScore ||
-  //   if (score > 70)
-  //     return { icon: ArrowUp, color: "text-green-500", text: "Good" };
-  //   if (score < 50)
-  //     return { icon: ArrowDown, color: "text-red-500", text: "Bad" };
-  //   return { icon: Minus, color: "text-yellow-500", text: "Average" };
-  // };
-
-  // const scoreTrend = getScore();
 
   const getSeverityColor = (severity: string) => {
     switch (severity) {
@@ -169,16 +157,16 @@ export default function DocumentAnalysisResults({
         <CardContent>
           <div className="flex justify-between">
             <div className="w-1/2">
-          <Card>
-            <CardHeader>
-              <CardTitle>Summary</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-md leading-relaxed">
-                {analysisResults.summary}
-              </p>
-            </CardContent>
-          </Card>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Summary</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-md leading-relaxed">
+                    {analysisResults.summary}
+                  </p>
+                </CardContent>
+              </Card>
             </div>
             <div className="w-1/2 flex justify-center items-center mb-8">
               <div className="w-full h-full max-w-xs">
@@ -195,105 +183,117 @@ export default function DocumentAnalysisResults({
 
       <Card className="ring-0 border-0 focus-visible:ring-offset-0 focus-visible:ring-0">
         <CardContent>
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-20">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="concerns">Concerns</TabsTrigger>
-          <TabsTrigger value="reassurances">Reassurances</TabsTrigger>
-          <TabsTrigger value="details">Details</TabsTrigger>
-        </TabsList>
-        <TabsContent value="concerns">
-          <Card>
-            <CardHeader>
-              <CardTitle>Concerns</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {renderConcernsAndReassurances(
-                analysisResults.concerns,
-                "concerns"
-              )}
-              {!isActive && (
-                <p className="mt-4 text-center text-sm text-gray-500">
-                  Upgrade to Premium to see all concerns
-                </p>
-              )}
-            </CardContent>
-          </Card>
-        </TabsContent>
-        <TabsContent value="reassurances">
-          <Card>
-            <CardHeader>
-              <CardTitle>Reassurances</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {renderConcernsAndReassurances(
-                analysisResults.reassurances,
-                "reassurances"
-              )}
-              {!isActive && (
-                <p className="mt-4 text-center text-sm text-gray-500">
-                  Upgrade to Premium to see all reassurances
-                </p>
-              )}
-            </CardContent>
-          </Card>
-        </TabsContent>
-        <TabsContent value="details">
-          {isActive ? (
-            <div className="grid md:grid-cols-2 gap-6">
+          <Tabs
+            value={activeTab}
+            onValueChange={setActiveTab}
+            className="mb-20"
+          >
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="concerns">Concerns</TabsTrigger>
+              <TabsTrigger value="reassurances">Reassurances</TabsTrigger>
+              <TabsTrigger value="details">Details</TabsTrigger>
+            </TabsList>
+            <TabsContent value="concerns">
               <Card>
                 <CardHeader>
-                  <CardTitle>Document Details</CardTitle>
+                  <CardTitle>Concerns</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <ul className="space-y-2">
-                    {analysisResults.keyFindings?.map((keyFinding, index) => (
-                      <motion.li key={index} className="flex items-center">
-                        {keyFinding}
-                      </motion.li>
-                    ))}
-                  </ul>
+                  {renderConcernsAndReassurances(
+                    analysisResults.concerns,
+                    "concerns"
+                  )}
+                  {!isActive && (
+                    <p className="mt-4 text-center text-sm text-gray-500">
+                      Upgrade to Premium to see all concerns
+                    </p>
+                  )}
                 </CardContent>
               </Card>
+            </TabsContent>
+            <TabsContent value="reassurances">
               <Card>
                 <CardHeader>
-                  <CardTitle>Recommdations</CardTitle>
+                  <CardTitle>Reassurances</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <ul className="space-y-2">
-                    {analysisResults.recommendations?.map(
-                      (recommendation, index) => (
-                        <motion.li key={index} className="flex items-center">
-                          {recommendation}
-                        </motion.li>
-                      )
-                    )}
-                  </ul>
+                  {renderConcernsAndReassurances(
+                    analysisResults.reassurances,
+                    "reassurances"
+                  )}
+                  {!isActive && (
+                    <p className="mt-4 text-center text-sm text-gray-500">
+                      Upgrade to Premium to see all reassurances
+                    </p>
+                  )}
                 </CardContent>
               </Card>
-            </div>
-          ) : (
-            <Card>
-              <CardHeader>
-                <CardTitle>Document Details</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p>
-                  Upgrade to Premium to see document detailed analysis,
-                  including key findings and recommendations.
-                </p>
-                <Button
-                  variant={"outline"}
-                  onClick={onUpgrade}
-                  className="mt-4"
-                >
-                  Upgrade to Premium
-                </Button>
-              </CardContent>
-            </Card>
-          )}
-        </TabsContent>
-      </Tabs>
-      </CardContent>
+            </TabsContent>
+            <TabsContent value="details">
+              {isActive ? (
+                <div className="grid md:grid-cols-2 gap-6">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Document Details</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="space-y-2">
+                        {analysisResults.keyFindings?.map(
+                          (keyFinding, index) => (
+                            <motion.li
+                              key={index}
+                              className="flex items-center"
+                            >
+                              {keyFinding}
+                            </motion.li>
+                          )
+                        )}
+                      </ul>
+                    </CardContent>
+                  </Card>
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Recommdations</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="space-y-2">
+                        {analysisResults.recommendations?.map(
+                          (recommendation, index) => (
+                            <motion.li
+                              key={index}
+                              className="flex items-center"
+                            >
+                              {recommendation}
+                            </motion.li>
+                          )
+                        )}
+                      </ul>
+                    </CardContent>
+                  </Card>
+                </div>
+              ) : (
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Document Details</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p>
+                      Upgrade to Premium to see document detailed analysis,
+                      including key findings and recommendations.
+                    </p>
+                    <Button
+                      variant={"outline"}
+                      onClick={onUpgrade}
+                      className="mt-4"
+                    >
+                      Upgrade to Premium
+                    </Button>
+                  </CardContent>
+                </Card>
+              )}
+            </TabsContent>
+          </Tabs>
+        </CardContent>
       </Card>
 
       <Card>
@@ -312,31 +312,31 @@ export default function DocumentAnalysisResults({
       </Card>
 
       <Accordion type="single" collapsible className="mb-6">
-                {renderPremiumAccordition(
-                  <>
-                    <AccordionItem value="document-details">
-                      <AccordionTrigger>Document Details</AccordionTrigger>
-                      <AccordionContent>
-                        <div className="grid md:grid-cols-2 gap-4">
-                          <div>
-                            {/* <h3 className="font-semibold mb-2">
+        {renderPremiumAccordition(
+          <>
+            <AccordionItem value="document-details">
+              <AccordionTrigger>Document Details</AccordionTrigger>
+              <AccordionContent>
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div>
+                    {/* <h3 className="font-semibold mb-2">
                       Duration and Termination
                     </h3>
                     <p>{analysisResults.relevantTimeline}</p> */}
-                            <strong>Points for Clarifications</strong>
-                            <p>{analysisResults.pointsForClarifications}</p>
-                          </div>
-                          <div>
-                            {/* <h3 className="font-semibold mb-2">Legal Informatiob</h3> */}
-                            <strong>Consistency</strong>
-                            <p>{analysisResults.dataConsistency}</p>
-                          </div>
-                        </div>
-                      </AccordionContent>
-                    </AccordionItem>
-                  </>
-                )}
-              </Accordion>
+                    <strong>Points for Clarifications</strong>
+                    <p>{analysisResults.pointsForClarifications}</p>
+                  </div>
+                  <div>
+                    {/* <h3 className="font-semibold mb-2">Legal Informatiob</h3> */}
+                    <strong>Consistency</strong>
+                    <p>{analysisResults.dataConsistency}</p>
+                  </div>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          </>
+        )}
+      </Accordion>
     </div>
   );
 }

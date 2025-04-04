@@ -4,8 +4,15 @@ import DocumentAnalysisResults from "@/components/analysis/document-analysis-res
 import { useCurrentUser } from "@/hooks/use-current-user";
 import { DocumentAnalysis } from "@/interfaces/document.interface";
 import { api } from "@/lib/api";
-import { notFound } from "next/navigation";
+import { notFound, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { PricingSection } from "@/components/pricing-section";
 
 interface IDocumentResultsProps {
   documentId: string;
@@ -16,9 +23,12 @@ export default function DocumentResults({ documentId }: IDocumentResultsProps) {
   const [analysisResults, setAnalysisResults] = useState<DocumentAnalysis>();
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<boolean>(false);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     if (user) {
+      console.log("Current User Data:", user);
       fetchAnalysisResults(documentId);
     }
   }, [user]);
@@ -38,6 +48,14 @@ export default function DocumentResults({ documentId }: IDocumentResultsProps) {
     }
   };
 
+  const openUpgradeDialog = () => {
+    setIsDialogOpen(true);
+  };
+
+  const closeUpgradeDialog = () => {
+    setIsDialogOpen(false);
+  };
+
   if (error) {
     return notFound();
   }
@@ -47,13 +65,18 @@ export default function DocumentResults({ documentId }: IDocumentResultsProps) {
   }
 
   return (
-    <DocumentAnalysisResults
-      documentId={documentId}
-      analysisResults={analysisResults}
-      isActive={true}
-      onUpgrade={function (): void {
-        throw new Error("Function not implemented.");
-      }}
-    />
+    <>
+      <DocumentAnalysisResults
+        documentId={documentId}
+        analysisResults={analysisResults}
+        isActive={user?.isPremium || false}
+        onUpgrade={openUpgradeDialog} // Call openUpgradeDialog when the button is clicked
+      />
+      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <DialogContent className="sm:max-w-4xl">
+          <PricingSection />
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }

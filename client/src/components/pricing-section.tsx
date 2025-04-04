@@ -27,22 +27,21 @@ export function PricingSection() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-16 bg-gradient-to-b from-background to-background/80">
+    <div className="container mx-auto px-2 bg-gradient-to-b from-background to-background/80">
       {/* Apply translation to title */}
-      <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl text-center">
+      <h2 className="text-3xl font-bold tracking-tight sm:text-2xl text-center">
         {t("pricing_title")}
       </h2>
       {/* TODO: Translate this paragraph */}
-      <p className="text-lg text-muted-foreground mt-4 text-center max-w-3xl mx-auto">
-        Select the perfect plan for your needs. Upgrade anytime to unlock
-        premium features and support.
+      <p className="text-lg text-muted-foreground mb-3 text-center max-w-3xl mx-auto">
+        Upgrade anytime to unlock premium features.
       </p>
       <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
         <PricingCard
-          title="Basic"
-          description="For comprehensive document analysis"
-          price="Free"
-          period="/lifetime"
+          title={t("plan_basic")}
+          description={t("plan_free_description")}
+          price={t("price_free")}
+          period={t("lifetime")}
           features={[
             "Advanced document analysis",
             "Unlimited projects",
@@ -52,23 +51,15 @@ export function PricingSection() {
             "Comprehensive document summary",
             "Improvement recommendations",
             "Key findings identification",
-            "Legal consistency assessment",
-            "Negotiation points",
-            "Document duration analysis",
-            "Termination conditions summary",
-            "Compensation structure breakdown",
-            "Performance metrics identification",
-            "Intellectual property finding summary",
           ]}
-          buttonText="Upgrade"
+          buttonText={t("upgrade")}
           onButtonClick={handleUpgrade}
         />
         <PricingCard
-          title="Premium"
-          description="For comprehensive document analysis"
-          price="$100"
-          highlight
-          period="/lifetime"
+          title={t("plan_premium")}
+          description={t("plan_premium_description")}
+          price={t("price_premium")}
+          period={t("lifetime")}
           features={[
             "Advanced document analysis",
             "Unlimited projects",
@@ -78,15 +69,9 @@ export function PricingSection() {
             "Comprehensive document summary",
             "Improvement recommendations",
             "Key findings identification",
-            "Legal consistency assessment",
-            "Negotiation points",
-            "Document duration analysis",
-            "Termination conditions summary",
-            "Compensation structure breakdown",
-            "Performance metrics identification",
-            "Intellectual property finding summary",
           ]}
-          buttonText="Upgrade"
+          buttonText={t("upgrade")}
+          highlight={true}
           onButtonClick={handleUpgrade}
         />
       </div>
@@ -128,7 +113,7 @@ function PricingCard({
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent className="flex-grow">
-        <p className="text-5xl font-extrabold mb-6">
+        <p className="text-3xl font-extrabold mb-6">
           {price}
           <span className="text-base font-normal text-muted-foreground">
             {period}
