@@ -4,6 +4,7 @@ import { CtaSection } from "@/components/cta-section";
 import { FeaturesSection } from "@/components/features-section";
 import {Footer} from "@/components/footer";
 import { HeroSection } from "@/components/hero-section";
+import { HowItWorksSection } from "@/components/how-it-works-section";
 import { PricingSection } from "@/components/pricing-section";
 import TestimonialsSection from "@/components/testimonials-section";
 
@@ -11,9 +12,10 @@ export default function Home() {
   return (
     <>
       <HeroSection />
+      <HowItWorksSection />
       <FeaturesSection />
-      <PricingSection />
       <TestimonialsSection />
+      <PricingSection />
       <CtaSection />
       <Footer />
       {/* Add any other sections you want here */}

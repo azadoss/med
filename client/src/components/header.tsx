@@ -2,17 +2,19 @@
 
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import Image from "next/image";
+import logo from "../app/logo.png";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
 import { UserButton } from "./shared/user-button";
-import { Globe } from "lucide-react"; // Import Languages icon
+import { Globe } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"; // Import Dropdown components
+} from "@/components/ui/dropdown-menu";
 
 // SVG Flag Components with borders
 const USFlag = () => (
@@ -44,6 +46,51 @@ const USFlag = () => (
   </svg>
 );
 
+const ESFlag = () => (
+  <svg
+    viewBox="0 0 16 10"
+    width="20"
+    height="15"
+    xmlns="http://www.w3.org/2000/svg"
+    className="border border-black/20 rounded-sm"
+  >
+    {/* Top Red Stripe */}
+    <rect width="16" height="2.5" y="0" fill="#AA151B" />
+    {/* Middle Yellow Stripe */}
+    <rect width="16" height="5" y="2.5" fill="#F1BF00" />
+    {/* Bottom Red Stripe */}
+    <rect width="16" height="2.5" y="7.5" fill="#AA151B" />
+
+    {/* Center Emblem Group (placed in the middle of the flag) */}
+    <g transform="translate(8,5)">
+      {/* Simplified shield */}
+      <path
+        d="M -1,0 
+           L 1,0 
+           L 0.8,1.5 
+           Q 0,2  -0.8,1.5 Z"
+        fill="white"
+        stroke="black"
+        strokeWidth="0.1"
+      />
+      {/* Simplified crown on top of the shield */}
+      <path
+        d="M -1,0 
+           L -0.7,-0.5 
+           L -0.4,0 
+           L -0.1,-0.5 
+           L 0.2,0 
+           L 0.5,-0.5 
+           L 0.8,0 
+           Z"
+        fill="gold"
+        stroke="black"
+        strokeWidth="0.1"
+      />
+    </g>
+  </svg>
+);
+
 const RUFlag = () => (
   <svg
     viewBox="0 0 16 10"
@@ -65,7 +112,6 @@ const KZFlag = () => (
     className="border border-black/20 rounded-sm"
   >
     <rect width="16" height="10" fill="#00afca" />
-
     <g transform="translate(8,5)">
       <circle r="1.2" fill="#fec50c" />
       <g stroke="#fec50c" strokeWidth="0.3">
@@ -78,7 +124,6 @@ const KZFlag = () => (
         <line x1="-1.6" y1="0" x2="-2.4" y2="0" />
         <line x1="-1.13" y1="-1.13" x2="-1.7" y2="-1.7" />
       </g>
-
       <path
         fill="#fec50c"
         d="M -1,1 
@@ -91,12 +136,12 @@ const KZFlag = () => (
   </svg>
 );
 
-
 // Define nav items with translation keys
 const navItems: { key: string; href: string }[] = [
-  { key: "dashboard", href: "/dashboard" },
-  { key: "pricing", href: "/pricing" },
-  { key: "privacy_policy", href: "/privacy" },
+  // { key: "dashboard", href: "/dashboard" },
+  { key: "how_it_works", href: "#how-it-works" },
+  { key: "features", href: "#features" },
+  { key: "pricing", href: "#pricing" },
 ];
 
 export function Header() {
@@ -104,42 +149,48 @@ export function Header() {
   const router = useRouter();
   const { t, i18n } = useTranslation();
 
-  const changeLanguage = (newLocale: string) => {
-    i18n.changeLanguage(newLocale);
+  const changeLanguage = (lng: string) => {
+    i18n.changeLanguage(lng);
+    document.cookie = `i18next=${lng}; path=/; max-age=${60 * 60 * 24 * 30}; SameSite=Lax`;
+    localStorage.setItem("i18nextLng", lng);
+    document.title = t("seo.title");
+    if (navigator.userAgent.match(/bot|crawler|spider/i)) {
+      window.location.reload();
+    }
   };
 
   return (
-    <header className="px-4 top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
-      <div className="container flex h-16 items-center">
-        <div className="mr-4 hidden md:flex">
-          <Link href={`/`} className="mr-6 flex items-center space-x-2">
-            LOGO
+    <header className="px-14 top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
+      <div className="container flex h-16 items-center justify-between">
+        {/* Left: Logo */}
+        <div className="flex items-center space-x-3">
+          <Link href={`/`} className="flex items-center space-x-3">
+            <Image src={logo} alt="Logo" width={32} height={32} />
+            <span>Anamnes</span>
           </Link>
-          <nav className="flex items-center space-x-7 text-sm font-medium">
-            {navItems.map((item) => (
-              <Link
-                key={item.key}
-                href={item.href}
-                className={cn(
-                  "transition-colors hover:text-foreground/80",
-                  pathname === item.href
-                    ? "text-foreground"
-                    : "text-foreground/60"
-                )}
-              >
-                {t(item.key)}
-              </Link>
-            ))}
-          </nav>
         </div>
-        {/* Language Switcher Dropdown with Flags */}
-        <div className="flex items-center space-x-4 ml-auto">
+
+        {/* Center: Navigation Links */}
+        <nav className="flex items-center space-x-7 font-medium">
+          {navItems.map((item) => (
+            <Link
+              key={item.key}
+              href={item.href}
+              className={cn(
+                "transition-colors hover:text-foreground/80",
+                pathname === item.href ? "text-foreground" : "text-foreground/60"
+              )}
+            >
+              {t(item.key)}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Right: Language Switcher & User Button */}
+        <div className="flex items-center space-x-4">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-              >
+              <Button variant="ghost" size="icon">
                 <Globe className="h-[1.2rem] w-[1.2rem]" />
                 <span className="sr-only">{t("change_language")}</span>
               </Button>
@@ -147,6 +198,7 @@ export function Header() {
             <DropdownMenuContent align="end" className="!min-w-[auto] w-[fit-content] px-3">
               {[
                 { code: "en", flag: <USFlag /> },
+                { code: "es", flag: <ESFlag /> },
                 { code: "ru", flag: <RUFlag /> },
                 { code: "kk", flag: <KZFlag /> },
               ].map((lang) => (
@@ -161,7 +213,6 @@ export function Header() {
                   )}
                 >
                   {lang.flag}
-                  
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>

@@ -82,3 +82,11 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+/* .lucide {
+  color: #0088FF;
+  width: 32px;
+  height: 32px;
+  stroke-width: 1px;
+} */
+/* bg-[#BBDAFC] text-black border-2 border-[#0088FF] hover:bg-[#0088FF]/90 */

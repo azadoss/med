@@ -1,25 +1,35 @@
 // middleware.ts
-import { NextRequest, NextResponse } from 'next/server'
-import { match } from '@formatjs/intl-localematcher'
-import Negotiator from 'negotiator'
-
-const locales = ['en', 'ru', 'kk']
-const defaultLocale = 'en'
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import i18n from "@/lib/i18n";
 
 export function middleware(request: NextRequest) {
-  // Only handle SEO crawlers
-  const isBot = request.headers.get('user-agent')?.match(/bot|crawler|spider/i)
+  const pathname = request.nextUrl.pathname;
+  const isBot = request.headers.get("user-agent")?.match(/bot|crawler|spider/i);
 
+  const lang = request.nextUrl.searchParams.get('lang');
+  if (lang) {
+    const response = NextResponse.next();
+    response.cookies.set('i18next', lang);
+    return response;
+  }
+  
   if (isBot) {
-    const headers = { 'accept-language': request.headers.get('accept-language') || 'en' }
-    const languages = new Negotiator({ headers }).languages()
-    const locale = match(languages, locales, defaultLocale)
+    const lang = request.nextUrl.searchParams.get("lang") || 
+                request.cookies.get(i18n.options.detection?.lookupCookie || 'i18next') ||
+                i18n.options.fallbackLng;
+
+    const response = NextResponse.next();
+    const finalLang = Array.isArray(lang) ? lang[0] : lang;
     
-    const url = request.nextUrl.clone()
-    url.searchParams.set('lang', locale)
+    response.cookies.set(
+      i18n.options.detection?.lookupCookie || 'i18next', 
+      finalLang.toString(),
+      { path: '/' }
+    );
     
-    return NextResponse.rewrite(url)
+    return response;
   }
 
-  return NextResponse.next()
+  return NextResponse.next();
 }

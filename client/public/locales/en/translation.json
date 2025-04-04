@@ -41,7 +41,7 @@
   "testimonials":"Testimonials",
   "upload":"Upload",
   "drag_and_drop":"Drag and drop your files here or click to upload.",
-  "file_type":"Supported file types: PDF, DOCX, TXT.",
+  "file_type":"Supported file types: PDF, DOCX, TXT, XLSX, CVS, JPG, PNG.",
   "file_size":"Maximum file size: 10MB.",
   "upload_success":"File uploaded successfully.",
   "upload_error":"Error uploading file. Please try again.",
@@ -121,7 +121,7 @@
   "plan_basic":"Basic Plan",
   "plan_premium":"Premium Plan",
   "price_free":"Free",
-  "price_premium":"Premium",
+  "price_premium":"$25",
   "lifetime":" lifetime",
   "purchase_lifetime":"Purchase lifetime access",
   "purchase_lifetime_description":"One-time payment for lifetime access to all features.",
@@ -131,5 +131,23 @@
   "authentication_failed":"Authentication failed",
   "authentication_error":"Authentication error",
   "authentication_info":"Please log in to access this feature.",
-  "authentication_info_description":"Your account is managed through Google. If you want to change your email, please contact us."
+  "authentication_info_description":"Your account is managed through Google. If you want to change your email, please contact us.",
+  "seo": {
+    "title": "Anamnes AI | Advanced Medical Data Analysis",
+    "description": "AI-powered medical data analysis platform providing instant insights..."
+  },
+  "how_it_works":"How It Works",
+  "how_it_works_description":"Upload your documents and let our AI do the rest.",
+  "how_it_works_step1": {
+    "title": "Upload your documents",
+    "description": "Drag and drop your files or click to upload."},
+  "how_it_works_step2": {
+    "title": "AI analyzes your documents",
+    "description": "Our AI scans and analyzes your documents for insights."},
+  "how_it_works_step3": {
+    "title": "Get insights and recommendations",
+    "description": "Receive detailed insights and recommendations based on your documents."},
+  "how_it_works_step4": {
+    "title": "Take action based on insights",
+    "description": "Use the insights to make informed decisions."}
 }

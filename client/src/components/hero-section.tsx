@@ -16,40 +16,6 @@ import { Card, CardContent } from "./ui/card";
 import { useTranslation } from "react-i18next"; // Re-import useTranslation
 import { useModalStore } from "@/store/zustand";
 
-const features = [
-  {
-    title: "AI-powered Analysis",
-    description:
-      "Leverage advanced AI to analyze documents quickly and accurately.",
-    icon: FileSearch,
-  },
-  {
-    title: "Concern Identification",
-    description: "Spot potential concerns and reassurances in your documents.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Streamlined Negotiation",
-    description: "Accelerate the negotiation process with AI-driven insights.",
-    icon: Hourglass,
-  },
-  {
-    title: "Cost Reduction",
-    description: "Significantly reduce legal costs through automation.",
-    icon: PiggyBank,
-  },
-  {
-    title: "Improved Consistency",
-    description: "Ensure your documents meet all regulatory requirements.",
-    icon: Scale,
-  },
-  {
-    title: "Faster Turnaround",
-    description: "Complete document reviews in minutes instead of hours.",
-    icon: Zap,
-  },
-];
-
 export function HeroSection() {
   const { t } = useTranslation(); // Use the hook again
 
@@ -70,17 +36,17 @@ export function HeroSection() {
           </span>
           Introducing
         </Link> */}
-        <div className="text-center mb-12 w-full">
+        <div className="text-center mb-1 w-full">
           {/* Apply translation to title */}
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl xl:text-6xl/none bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/80 mb-4">
             {t("hero_title")}
           </h1>
           {/* Apply translation to subtitle */}
-          <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
+          <p className="text-xl text-muted-foreground mb-12 max-w-3xl mx-auto">
             {t("hero_subtitle")}
           </p>
           {/* TODO: Translate buttons and features if needed */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-1">
             {/* Revert button text - needs translation keys added first */}
             <Button
               className="inline-flex items-center justify-center text-lg rounded-full py-7 px-10"
@@ -98,24 +64,6 @@ export function HeroSection() {
               {t("learn_more")}
               <Globe className="ml-2 size-5" />
             </Button> */}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full mb-12">
-            {features.map((feature) => (
-              <Card key={feature.title} className="h-full">
-                <CardContent className="p-6 flex flex-col items-center text-center">
-                  <div className="size-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                    <feature.icon className="text-primary" />
-                  </div>
-                  <h3 className="text-lg font-semibold mb-2">
-                    {feature.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    {feature.description}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
           </div>
         </div>
       </div>
