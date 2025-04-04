@@ -14,9 +14,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { useModalStore } from "@/store/zustand";
 
 export function PricingSection() {
   const { t } = useTranslation();
+  
+  const { openModal } = useModalStore();
 
   const handleUpgrade = async () => {
     try {
@@ -42,7 +45,7 @@ export function PricingSection() {
         <p className="text-lg text-muted-foreground mb-4 max-w-3xl mx-auto">
           {t("pricing_subtitle")}
         </p>
-        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-8 max-w-[800px] mx-auto">
           <PricingCard
             title={t("plan_basic")}
             description={t("plan_free_description")}
@@ -50,7 +53,7 @@ export function PricingSection() {
             period={t("lifetime")}
             features={[t("feature_1"), t("feature_2"), t("feature_3"), t("feature_4")]}
             buttonText={t("get_started")}
-            onButtonClick={() => {}}
+            onButtonClick={() => {openModal("connectAccountModal")}}
           />
           <PricingCard
             title={t("plan_premium")}
@@ -93,11 +96,11 @@ function PricingCard({
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      whileHover={{ scale: 1.05, boxShadow: "0px 10px 20px rgba(0, 0, 0, 0.1)" }}
+      // whileHover={{ scale: 1.05, boxShadow: "0px 10px 20px rgba(0, 0, 0, 0.1)" }}
       transition={{ duration: 0.3 }}
     >
       <Card
-        className={`flex flex-col ${highlight ? "border-[#0088FF] shadow-lg" : "hover:shadow-lg"} relative overflow-hidden transition-all duration-300`}
+        className={`flex flex-col max-w-5xl ${highlight ? "border-[#0088FF] shadow-lg" : "hover:shadow-sm"} relative overflow-hidden transition-all duration-300`}
       >
         <CardHeader>
           <CardTitle className="text-lg flex items-center gap-2 text-left">{title}</CardTitle>
@@ -106,7 +109,7 @@ function PricingCard({
         <CardContent className="flex-grow">
           <div className="flex flex-col items-start mb-6">
             <p className="text-4xl font-bold mb-8">{price}
-            <span className="text-base font-normal text-muted-foreground">{period}</span></p>
+            <span className="text-base font-normal text-muted-foreground"> {period}</span></p>
             <Button
               className="w-full"
               variant={highlight ? "default" : "outline"}

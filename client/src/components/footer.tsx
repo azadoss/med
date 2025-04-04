@@ -39,12 +39,12 @@ export function Footer() {
 
   return (
     <footer className="border-t bg-[#9CCAFD]/10">
-      <div className="container px-4 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div className="container px-14 py-12 grid grid-cols-1 md:grid-cols-4 gap-12">
         {/* Branding Column */}
         <div className="md:col-span-1 space-y-4">
           <Link href="/" className="flex items-center gap-2">
             {/* Replace with your logo */}
-            <span className="text-xl font-bold">MediScan AI</span>
+            <span className="text-xl font-bold">{t("app_name")}</span>
           </Link>
           <p className="text-sm text-muted-foreground">
             {t("footer.tagline")}

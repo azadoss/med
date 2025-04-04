@@ -70,11 +70,9 @@ export function UserButton() {
         </>
       ) : (
         <>
-          {/* <Button onClick={() => openModal("connectAccountModal")}>
+          <Button onClick={() => openModal("connectAccountModal")}>
             {t("sign_in")}
-          </Button> */}
-
-          
+          </Button>
         </>
       )}
     </div>

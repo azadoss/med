@@ -1,4 +1,6 @@
 {
+  "app_name":"Anamnes AI",
+  "app_description":"AI-powered medical data analysis platform providing instant insights and recommendations.",
   "welcome":"Welcome",
   "dashboard":"Dashboard",
   "settings":"Settings",
