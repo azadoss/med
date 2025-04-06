@@ -52,18 +52,18 @@ export function UserButton() {
               <DropdownMenuItem asChild>
                 <Link href={"/dashboard"}>
                   <Icons.dashboard className="mr-2 size-4" />
-                  <span>Dashboard</span>
+                  <span>{t("dashboard")}</span>
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link href={"/dashboard/settings"}>
                   <Icons.settings className="mr-2 size-4" />
-                  <span>Settings</span>
+                  <span>{t("settings")}</span>
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem onClick={handleLogout}>
                 <Icons.logout className="mr-2 size-4" />
-                <span>Logout</span>
+                <span>{t("logout")}</span>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -71,7 +71,8 @@ export function UserButton() {
       ) : (
         <>
           <Button onClick={() => openModal("connectAccountModal")}>
-            {t("sign_in")}
+            {/* {t("sign_in")} */}
+            {t("nav.cta_button")}
           </Button>
         </>
       )}

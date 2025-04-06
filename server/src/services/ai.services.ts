@@ -156,9 +156,9 @@ export const analyzeDocumentWithAI = async (
   let prompt;
   if (tier === "premium") {
     prompt = `
-    Analyze the following medical data (${docType}, e.g., patient symptoms, lab results, imaging report summary, clinical notes) and provide in the language of the text (if Kazakh mixed with Russian then it's Russian):
+    Analyze the following medical data provided in ${docType} (e.g., patient symptoms, lab results, imaging report summary, clinical notes) and output the analysis in the dominant language used in the text. Use only the language that is most prevalent in the original content and do not translate any parts of the text.
 
-    1.  Potential Health Concerns or Concerns: A list of at least 5 potential health concerns, adverse findings, or areas of concern indicated by the data. Include a brief explanation and an estimated level of concern (Low, Medium, High) based *only* on the provided information.
+    1.  Potential Health Concerns: A list of at least 5 potential health concerns, adverse findings, or areas of concern indicated by the data. Include a brief explanation and an estimated level of concern (Low, Medium, High) based *only* on the provided information.
     2.  Positive or Reassuring Findings: A list of any positive indicators, normal results, or findings that might be considered reassuring based on the data. Include a brief explanation and their potential significance (Low, Medium, High).
     3.  Comprehensive Summary: A concise summary of the provided medical data, highlighting key information points.
     4.  Potential Next Steps or Investigations: A list of potential follow-up actions, tests, or investigations that a healthcare professional *might* consider based on the analysis. These are *not* recommendations, but possibilities derived from the data.
@@ -173,7 +173,6 @@ export const analyzeDocumentWithAI = async (
     
     Format your response as a JSON object with the following structure:
     {
-      "analysisDisclaimer": "IMPORTANT: This analysis is based solely on the provided data and is NOT medical advice. All findings require professional medical interpretation.",
       "concerns": [{"concern": "Potential concern/concern description", "explanation": "Brief explanation based on data", "concernLevel": "Low|Medium|High"}],
       "reassurances": [{"reassurance": "explanation": "Brief explanation based on data", "significance": "Low|Medium|High"}],
       "summary": "Concise summary of the provided medical data.",
@@ -202,12 +201,15 @@ export const analyzeDocumentWithAI = async (
       `;
   } else {
     prompt = `
-    Analyze the following medical data (${docType}, e.g., patient symptoms, lab results, imaging report summary, clinical notes) and provide in the language of the text:
+    Analyze the following medical data provided in ${docType} (e.g., patient symptoms, lab results, imaging report summary, clinical notes) and output the analysis in the dominant language used in the text. Use only the language that is most prevalent in the original content and do not translate any parts of the text.
 
-    1.  Potential Health Concerns or Concerns: A list of at least 5 potential health concerns, adverse findings, or areas of concern indicated by the data. Include a brief explanation and an estimated level of concern (Low, Medium, High) based *only* on the provided information.
-    2.  Positive or Reassuring Findings: A list of any positive indicators, normal results, or findings that might be considered reassuring based on the data. Include a brief explanation and their potential significance (Low, Medium, High).
-    3.  Comprehensive Summary: A concise summary of the provided medical data, highlighting key information points.
-    4.  Overall Assessment Impression: Provide a general impression based *solely* on the data analysis with score from 1 to 100, with 100 being the highest. (e.g., "Data suggests need for urgent review," "Findings appear stable but require monitoring," "Data indicates multiple areas needing investigation")
+    1.  Potential Health Concerns: Identify at least five potential health concerns, adverse findings, or areas of concern. For each, provide a brief explanation and assign an estimated level of concern (Low, Medium, High).
+
+    2.  List any positive indicators or normal findings. Provide a brief explanation and note their significance (Low, Medium, High).
+
+    3.  Provide a concise summary highlighting the key points from the provided data.
+
+    4.  Include an overall score from 1 to 100 (with 100 being the highest), with an accompanying explanation if applicable.
 
      {
       "concerns": [{"concern": "Concern description", "explanation": "Brief explanation"}],

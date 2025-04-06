@@ -13,6 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { PricingSection } from "@/components/pricing-section";
+import { t } from "i18next";
 
 interface IDocumentResultsProps {
   documentId: string;
@@ -48,30 +49,33 @@ export default function DocumentResults({ documentId }: IDocumentResultsProps) {
     }
   };
 
-  const openUpgradeDialog = () => {
-    setIsDialogOpen(true);
-  };
-
-  const closeUpgradeDialog = () => {
-    setIsDialogOpen(false);
-  };
+  const openUpgradeDialog = () => { setIsDialogOpen(true); };
+  const closeUpgradeDialog = () => { setIsDialogOpen(false); };
 
   if (error) {
     return notFound();
   }
 
-  if (!analysisResults) {
-    return <div>Loading...</div>;
-  }
+  // if (!analysisResults) {
+  //   return <div>Loading...</div>;
+  // }
 
   return (
     <>
-      <DocumentAnalysisResults
-        documentId={documentId}
-        analysisResults={analysisResults}
-        isActive={user?.isPremium || false}
-        onUpgrade={openUpgradeDialog} // Call openUpgradeDialog when the button is clicked
-      />
+      {loading || !analysisResults ? (
+        <div className="flex h-[50vh] flex-col items-center justify-center gap-3">
+          <div className="h-12 w-12 animate-spin rounded-full border-4 border-solid border-primary border-t-transparent mb-4" />
+          <p className="text-muted-foreground">{t("preparing")}</p>
+        </div>
+      ) : (
+        <DocumentAnalysisResults
+          documentId={documentId}
+          analysisResults={analysisResults}
+          isActive={user?.isPremium || false}
+          onUpgrade={openUpgradeDialog}
+        />
+      )}
+
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent className="sm:max-w-4xl">
           <PricingSection />
@@ -79,4 +83,20 @@ export default function DocumentResults({ documentId }: IDocumentResultsProps) {
       </Dialog>
     </>
   );
+
+  // return (
+  //   <>
+  //     <DocumentAnalysisResults
+  //       documentId={documentId}
+  //       analysisResults={analysisResults}
+  //       isActive={user?.isPremium || false}
+  //       onUpgrade={openUpgradeDialog} // Call openUpgradeDialog when the button is clicked
+  //     />
+  //     <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+  //       <DialogContent className="sm:max-w-4xl">
+  //         <PricingSection />
+  //       </DialogContent>
+  //     </Dialog>
+  //   </>
+  // );
 }

@@ -139,9 +139,9 @@ const KZFlag = () => (
 // Define nav items with translation keys
 const navItems: { key: string; href: string }[] = [
   // { key: "dashboard", href: "/dashboard" },
-  { key: "how_it_works", href: "#how-it-works" },
-  { key: "features", href: "#features" },
-  { key: "pricing", href: "#pricing" },
+  { key: "nav.how_it_works", href: "#how-it-works" },
+  { key: "nav.features", href: "#features" },
+  { key: "nav.pricing", href: "#pricing" },
 ];
 
 export function Header() {
@@ -166,7 +166,7 @@ export function Header() {
         <div className="flex items-center space-x-3">
           <Link href={`/`} className="flex items-center space-x-3">
             <Image src={logo} alt="Logo" width={32} height={32} />
-            <span>Anamnes</span>
+            <span className="text-xl font-bold">{t('nav.brand')}</span>
           </Link>
         </div>
 

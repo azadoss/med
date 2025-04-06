@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { useRouter } from "next/navigation";
+import { t } from "i18next";
 
 interface IUploadModalProps {
   isOpen: boolean;
@@ -168,12 +169,13 @@ export function UploadModal({
                 <motion.div>
                   <FileText className="mx-auto size-16 text-primary" />
                 </motion.div>
-                <p className="mt-4 text-sm text-gray-600">
-                  Drag &apos;n&apos; drop some files here, or click to select
-                  files
+                <p className="mt-6 text-sm text-gray-600">
+                  {t("drag_and_drop")}
                 </p>
-                <p className="bg-yellow-500/30 border border-yellow-500 border-dashed text-yellow-700 p-2 rounded mt-2">
-                  Note: Only PDF files are accepted
+                <p className="bg-yellow-500/30 border border-yellow-500 border-dashed text-yellow-700 p-2 rounded mt-6">
+                {t("format_support.title")}
+                <br />
+                {t("format_support.formats.added")}
                 </p>
               </div>
               {files.length > 0 && (
@@ -197,7 +199,7 @@ export function UploadModal({
               {files.length > 0 && !isProcessing && (
                 <Button className="mt-4 w-full mb-4" onClick={handleFileUpload}>
                   <Sparkles className="mr-2 size-4" />
-                  Analyze With AI
+                  {t("analysis.analyzeWithAnamnes")}
                 </Button>
               )}
             </motion.div>
@@ -210,8 +212,11 @@ export function UploadModal({
             <motion.div className="flex flex-col items-center justify-center py-8">
               <Loader2 className="size-16 animate-spin text-primary" />
               <p className="mt-4 text-lg font-semibold">
-                Detecting document type...
+               {t("analysis.detectingDocType")}
               </p>
+              <span className="text-sm text-muted-foreground mt-4">
+                {t("analysis.detectingDescription")}
+               </span>
             </motion.div>
           </AnimatePresence>
         );
@@ -221,22 +226,23 @@ export function UploadModal({
           <AnimatePresence>
             <motion.div>
               <div className="flex flex-col space-y-4 mb-4">
-                <p>
-                  We have detected the following document type:
-                  <span className="font-semibold"> {detectedType}</span>
+                <p className="mb-4">
+                {t("analysis.detectedDescription", "We have identified the type of document you uploaded. This helps us tailor the analysis to your specific needs.")}
+                <br />
+                  <span className="inline-block mt-4 text-lg font-semibold">{detectedType}</span>
                 </p>
-                <p>Would you like to analyze this document with AI?</p>
+                <p>{t("analysis.confirmation", "Would you like to analyze this document with AI ")}</p>
               </div>
-              <div className="flex space-x-4">
+              <div className="flex space-x-4 mt-4">
                 <Button onClick={handleAnalyzeDocument}>
-                  Yes, analyze it
+                {t("analysis.start", "Start Analysis")}
                 </Button>
                 <Button
                   onClick={() => setStep("upload")}
                   variant={"outline"}
                   className="flex-1"
                 >
-                  No, Try another file
+                  {t("analysis.tryAnotherFile", "Try Another Document")}
                 </Button>
               </div>
             </motion.div>
