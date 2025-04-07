@@ -47,8 +47,8 @@
   "analyze_error": "Error analyzing file. Please try again.",
   "document_summary": "Document Summary",
   "document_details": "Document Details",
-  "reassurance": "Reassurance",
-  "concerns": "Concerns",
+  "reassurances": "reassurances",
+  "concerns": "concerns",
   "reccommendations": "Recommendations",
   "details": "Details",
   "summary": "Summary",
@@ -326,6 +326,49 @@
     "detectedDescription": "We have identified the type of document you uploaded. This helps us tailor the analysis to your specific needs:",
     "confirmation": "Would you like to analyze this document with AI",
     "start": "Start Analysis",
-    "tryAnotherFile": "Try Another Document"
+    "tryAnotherFile": "Try Another Document",
+    "results": "Analysis Results",
+    "summary": "Summary",
+    "details": "Details",
+    "detailedAnalysis": "Detailed Analysis",
+    "recommendations": "Recommendations",
+    "reassurance": "Positive Reassurance",
+    "concerns": "Key Concerns",
+    "highlights": "Highlights"
+
+  },
+  "premium": {
+    "title": "Premium",
+    "description": "Unlock advanced features and insights with our premium plan.",
+    "upgrade": "Upgrade to Premium",
+    "upgradeToSeeAll": "Upgrade to Premium to see all ",
+    "upgradeToViewDetailedAnalysis": "Upgrade to view detailed analysis and recommendations",
+    "upgradeDescription": "Get unlimited access to all features and updates.",
+    "upgradeNow": "Upgrade Now",
+    "upgradeSuccess": "Successfully upgraded to premium.",
+    "upgradeError": "Error upgrading to premium. Please try again.",
+    "alreadyPremium": "You are already a premium user."
+  },
+  "checkout": {
+    "title": "Checkout",
+    "description": "Complete your purchase to unlock premium features.",
+    "billingDetails": "Billing Details",
+    "paymentMethod": "Payment Method",
+    "confirmPurchase": "Confirm Purchase",
+    "purchaseSuccess": "Purchase completed successfully.",
+    "purchaseError": "Error completing purchase. Please try again.",
+    "subscriptionSuccess": "Subscription created successfully.",
+    "subscriptionError": "Error creating subscription. Please try again."
+  },
+  "chart": {
+    "value": "Value",
+    "score": {
+      "excellent": "Excellent",
+      "very_good": "Very Good",
+      "good": "Good",
+      "average": "Average",
+      "poor": "Poor",
+      "bad": "Bad"
+    }
   }
 }

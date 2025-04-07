@@ -1,15 +1,21 @@
 interface Concern {
   concern: string;
   explanation: string;
-  severity: "low" | "medium" | "high";
+  concernLevel: "low" | "medium" | "high";
   _id: string;
 }
 
 interface Reassurance {
   reassurance: string;
   explanation: string;
-  impact: "low" | "medium" | "high";
+  significance: "low" | "medium" | "high";
   _id: string;
+}
+
+interface RelevantMetric {
+  metric: string;
+  value: string;
+  units: string;
 }
 
 export interface DocumentAnalysis {
@@ -20,10 +26,11 @@ export interface DocumentAnalysis {
   summary: string;
   recommendations: string[];
   keyFindings: string[];
+  specificFindings: string;
   dataConsistency: string;
   pointsForClarifications: string;
   overallScore: number;
-  relevantMetrics: string[];
+  relevantMetrics: RelevantMetric[];
   docType: string;
   relevantTimeline: {
     description: string;

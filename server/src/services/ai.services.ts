@@ -158,7 +158,7 @@ export const analyzeDocumentWithAI = async (
     prompt = `
     Analyze the following medical data provided in ${docType} (e.g., patient symptoms, lab results, imaging report summary, clinical notes) and output the analysis in the dominant language used in the text. Use only the language that is most prevalent in the original content and do not translate any parts of the text.
 
-    1.  Potential Health Concerns: A list of at least 5 potential health concerns, adverse findings, or areas of concern indicated by the data. Include a brief explanation and an estimated level of concern (Low, Medium, High) based *only* on the provided information.
+    1.  Potential Health Concerns: A list of at least 10 potential health concerns, adverse findings, or areas of concern indicated by the data. Include a brief explanation and an estimated level of concern (Low, Medium, High) based *only* on the provided information.
     2.  Positive or Reassuring Findings: A list of any positive indicators, normal results, or findings that might be considered reassuring based on the data. Include a brief explanation and their potential significance (Low, Medium, High).
     3.  Comprehensive Summary: A concise summary of the provided medical data, highlighting key information points.
     4.  Potential Next Steps or Investigations: A list of potential follow-up actions, tests, or investigations that a healthcare professional *might* consider based on the analysis. These are *not* recommendations, but possibilities derived from the data.

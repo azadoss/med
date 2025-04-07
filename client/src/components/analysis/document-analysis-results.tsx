@@ -8,12 +8,11 @@ import {
   CardTitle,
 } from "../ui/card";
 import OverallScoreChart from "./chart";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import { motion } from "framer-motion";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
-import { Accordion, AccordionItem, AccordionTrigger } from "../ui/accordion";
-import { AccordionContent } from "@radix-ui/react-accordion";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "../ui/accordion";
+import { useTranslation } from "react-i18next";
 
 interface IDocumentAnalysisResultsProps {
   analysisResults: DocumentAnalysis;
@@ -27,51 +26,39 @@ export default function DocumentAnalysisResults({
   isActive,
   onUpgrade,
 }: IDocumentAnalysisResultsProps) {
-  const [activeTab, setActiveTab] = useState("concerns");
+  const { t } = useTranslation("analysis");
+  const [openSections, setOpenSections] = useState<string[]>([
+    "concerns",
+    "reassurances",
+    "details"
+  ]);
 
-  if (!analysisResults) {
-    return <div>No results</div>;
-  }
-
-  const getSeverityColor = (severity: string) => {
-    switch (severity) {
-      case "high":
-        return "bg-red-100 text-red-800";
-      case "medium":
-        return "bg-yellow-100 text-yellow-800";
-      case "low":
-        return "bg-green-100 text-green-800";
+  const getConcernColor = (concernLevel: string) => {
+    switch (concernLevel) {
+      case "high": return "bg-red-100 text-red-800";
+      case "medium": return "bg-yellow-100 text-yellow-800";
+      case "low": return "bg-green-100 text-green-800";
+      default: return "bg-gray-100 text-gray-800";
     }
   };
 
-  const getImpactColor = (impact: string) => {
-    switch (impact) {
-      case "high":
-        return "bg-red-100 text-red-800";
-      case "medium":
-        return "bg-yellow-100 text-yellow-800";
-      case "low":
-        return "bg-green-100 text-green-800";
-    }
-  };
-
-  const renderConcernsAndReassurances = (
+  const renderAnalysisItems = (
     items: Array<{
       concern?: string;
       reassurance?: string;
       explanation?: string;
-      severity?: string;
-      impact?: string;
+      concernLevel?: string;
+      significance?: string;
     }>,
     type: "concerns" | "reassurances"
   ) => {
     const displayItems = isActive ? items : items.slice(0, 3);
-    const fakeItems = {
-      concern: type === "concerns" ? "Hidden Concern" : undefined,
-      reassurance: type === "reassurances" ? "Hidden Reassurance" : undefined,
+    const fakeItem = {
+      concern: "Hidden Concern",
+      reassurance: "Hidden Reassurance",
       explanation: "Hidden Explanation",
-      severity: "low",
-      impact: "low",
+      concernLevel: "low",
+      significance: "low",
     };
 
     return (
@@ -88,23 +75,14 @@ export default function DocumentAnalysisResults({
               <span className="font-semibold text-lg">
                 {type === "concerns" ? item.concern : item.reassurance}
               </span>
-              {(item.severity || item.impact) && (
-                <Badge
-                  className={
-                    type === "concerns"
-                      ? getSeverityColor(item.severity!)
-                      : getImpactColor(item.impact!)
-                  }
-                >
-                  {(item.severity || item.impact)?.toUpperCase()}
-                </Badge>
-              )}
+              <Badge className={getConcernColor(item.concernLevel || item.significance || "low")}>
+                {(item.concernLevel || item.significance)?.toUpperCase()}
+              </Badge>
             </div>
-            <p className="mt-2 text-gray-600">
-              {type === "concerns" ? item.explanation : item.explanation}
-            </p>
+            <p className="mt-2 text-gray-600">{item.explanation}</p>
           </motion.li>
         ))}
+
         {!isActive && items.length > 3 && (
           <motion.li
             className="border rounded-lg p-4 blur-sm"
@@ -114,12 +92,10 @@ export default function DocumentAnalysisResults({
           >
             <div className="flex justify-between items-start mb-2">
               <span className="font-semibold text-lg">
-                {type === "concerns"
-                  ? fakeItems.concern
-                  : fakeItems.reassurance}
+                {type === "concerns" ? fakeItem.concern : fakeItem.reassurance}
               </span>
-              <Badge>
-                {(fakeItems.severity || fakeItems.impact)?.toUpperCase()}
+              <Badge className={getConcernColor("low")}>
+                {(fakeItem.concernLevel).toUpperCase()}
               </Badge>
             </div>
           </motion.li>
@@ -128,16 +104,17 @@ export default function DocumentAnalysisResults({
     );
   };
 
-  const renderPremiumAccordition = (content: ReactNode) => {
-    if (isActive) {
-      return content;
-    }
-
+  const renderPremiumContent = (content: ReactNode, upgradeText: string) => {
+    if (isActive) return content;
+    
     return (
       <div className="relative">
-        <div className="absolute inset-0 bg-white/50 backdrop-blur-sm z-50 flex items-center justify-center">
-          <Button onClick={onUpgrade} variant={"outline"}>
-            Upgrade to Premium{/* TODO Translate */}
+        <div className="absolute inset-0 bg-white/50 backdrop-blur-sm z-50 flex flex-col items-center justify-center gap-4">
+          <p className="text-center text-gray-600">{upgradeText}</p>
+          <Button 
+            onClick={onUpgrade} 
+          >
+            {t("upgrade_to_premium", "Upgrade to Premium")}
           </Button>
         </div>
         <div className="opacity-50">{content}</div>
@@ -146,197 +123,165 @@ export default function DocumentAnalysisResults({
   };
 
   return (
-    <div className="container mx-auto px-4">
-      <Card className="ring-0 border-0 focus-visible:ring-offset-0 focus-visible:ring-0">
+    <div className="container mx-auto space-y-6 max-w-5xl">
+      <Card className="border-none shadow-none">
         <CardHeader>
-          <CardTitle>Analysis Results{/* TODO Translate */}</CardTitle>
+          <CardTitle>{t("analysis.results", "Analysis Results")}</CardTitle>
           <CardDescription>
-            Based on concerns and reassurances identified{/* TODO Translate */}
+            {t("analysis.description", "Get insights from your documents.")}
           </CardDescription>
         </CardHeader>
-        <CardContent>
-          <div className="flex justify-between">
-            <div className="w-1/2">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Summary</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-md leading-relaxed">
-                    {analysisResults.summary}
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-            <div className="w-1/2 flex justify-center items-center mb-8">
-              <div className="w-full h-full max-w-xs">
-                <OverallScoreChart
-                  overallScore={analysisResults.overallScore}
-                  docType={analysisResults.docType}
-                  createdAt={analysisResults.createdAt}
-                />
-              </div>
-            </div>
+        <CardContent className="grid md:grid-cols-2 gap-6 border rounded-lg shadow-sm mt-8">
+          <Card className="border-none shadow-none py-6">
+            <CardHeader>
+              <CardTitle>{t("analysis.summary", "Short Summary")}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-md leading-relaxed">{analysisResults.summary}</p>
+            </CardContent>
+          </Card>
+          
+          <div className="flex justify-center py-6">
+            <OverallScoreChart
+              overallScore={analysisResults.overallScore}
+              docType={analysisResults.docType}
+              createdAt={analysisResults.createdAt}
+            />
           </div>
         </CardContent>
       </Card>
 
-      <Card className="ring-0 border-0 focus-visible:ring-offset-0 focus-visible:ring-0">
-        <CardContent>
-          <Tabs
-            value={activeTab}
-            onValueChange={setActiveTab}
-            className="mb-20"
-          >
-            <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="concerns">Concerns</TabsTrigger>
-              <TabsTrigger value="reassurances">Reassurances</TabsTrigger>
-              <TabsTrigger value="details">Details</TabsTrigger>
-            </TabsList>
-            <TabsContent value="concerns">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Concerns</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  {renderConcernsAndReassurances(
-                    analysisResults.concerns,
-                    "concerns"
-                  )}
-                  {!isActive && (
-                    <p className="mt-4 text-center text-sm text-gray-500">
-                      Upgrade to Premium to see all concerns
-                    </p>
-                  )}
-                </CardContent>
-              </Card>
-            </TabsContent>
-            <TabsContent value="reassurances">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Reassurances</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  {renderConcernsAndReassurances(
-                    analysisResults.reassurances,
-                    "reassurances"
-                  )}
-                  {!isActive && (
-                    <p className="mt-4 text-center text-sm text-gray-500">
-                      Upgrade to Premium to see all reassurances
-                    </p>
-                  )}
-                </CardContent>
-              </Card>
-            </TabsContent>
-            <TabsContent value="details">
-              {isActive ? (
-                <div className="grid md:grid-cols-2 gap-6">
-                  <Card>
-                    <CardHeader>
-                      <CardTitle>Document Details</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <ul className="space-y-2">
-                        {analysisResults.keyFindings?.map(
-                          (keyFinding, index) => (
-                            <motion.li
-                              key={index}
-                              className="flex items-center"
-                            >
-                              {keyFinding}
-                            </motion.li>
-                          )
-                        )}
-                      </ul>
-                    </CardContent>
-                  </Card>
-                  <Card>
-                    <CardHeader>
-                      <CardTitle>Recommdations</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <ul className="space-y-2">
-                        {analysisResults.recommendations?.map(
-                          (recommendation, index) => (
-                            <motion.li
-                              key={index}
-                              className="flex items-center"
-                            >
-                              {recommendation}
-                            </motion.li>
-                          )
-                        )}
-                      </ul>
-                    </CardContent>
-                  </Card>
-                </div>
-              ) : (
-                <Card>
+      <Accordion
+        type="multiple"
+        value={openSections}
+        onValueChange={setOpenSections}
+        className="space-y-4"
+      >
+        <AccordionItem value="concerns" className="border rounded-lg shadow-sm">
+          <AccordionTrigger className="p-4 hover:no-underline">
+            <h3 className="text-xl font-semibold">{t("analysis.concerns", "Key Concerns")}</h3>
+          </AccordionTrigger>
+          <AccordionContent className="px-4 pb-4">
+            {renderAnalysisItems(analysisResults.concerns, "concerns")}
+            {!isActive && (
+              <p className="mt-4 text-center text-sm text-gray-500">
+                {t("premium.upgradeToSeeAll", "Upgrade to Premium to see all")} {analysisResults.concerns.length} {t("concerns", "concerns")}
+              </p>
+            )}
+          </AccordionContent>
+        </AccordionItem>
+
+        <AccordionItem value="reassurances" className="border rounded-lg shadow-sm">
+          <AccordionTrigger className="p-4 hover:no-underline">
+          <h3 className="text-xl font-semibold">{t("analysis.reassurance", "Positive Reassurance")}</h3>
+          </AccordionTrigger>
+          <AccordionContent className="px-4 pb-4">
+            {renderAnalysisItems(analysisResults.reassurances, "reassurances")}
+            {!isActive && (
+              <p className="mt-4 text-center text-sm text-gray-500">
+                {t("premium.upgradeToSeeAll", "Upgrade to Premium to see all")} {analysisResults.reassurances.length} {t("reassurances", "reassurances")} 
+              </p>
+            )}
+          </AccordionContent>
+        </AccordionItem>
+
+        <AccordionItem value="details" className="border rounded-lg shadow-sm">
+          <AccordionTrigger className="p-4 hover:no-underline">
+            <h3 className="text-xl font-semibold">{t("analysis.detailedAnalysis", "Detailed Analysis")}</h3>
+          </AccordionTrigger>
+          <AccordionContent className="px-4 pb-4">
+            {renderPremiumContent(
+              <div className="grid md:grid-cols-2 gap-6">
+                <Card className="border shadow-sm">
                   <CardHeader>
-                    <CardTitle>Document Details</CardTitle>
+                    <CardTitle>Key Findings</CardTitle>
                   </CardHeader>
-                  <CardContent>
-                    <p>
-                      Upgrade to Premium to see document detailed analysis,
-                      including key findings and recommendations.
-                    </p>
-                    <Button
-                      variant={"outline"}
-                      onClick={onUpgrade}
-                      className="mt-4"
-                    >
-                      Upgrade to Premium
-                    </Button>
+                  <CardContent className="space-y-2">
+                    {analysisResults.keyFindings?.map((finding, index) => (
+                      <motion.div
+                        key={index}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: index * 0.1 }}
+                      >
+                        {finding}
+                      </motion.div>
+                    ))}
                   </CardContent>
                 </Card>
-              )}
-            </TabsContent>
-          </Tabs>
-        </CardContent>
-      </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Recommendations</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ul className="grid md:grid-cols-2 gap-2">
-            {analysisResults.recommendations?.map((point: string, index) => (
-              <li className="flex items-center" key={index}>
-                {point}
-              </li>
-            ))}
-          </ul>
-        </CardContent>
-      </Card>
+                <Card className="border shadow-sm">
+                  <CardHeader>
+                    <CardTitle>Specific Findings</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                    {analysisResults.specificFindings}
+                  </CardContent>
+                </Card>
 
-      <Accordion type="single" collapsible className="mb-6">
-        {renderPremiumAccordition(
-          <>
-            <AccordionItem value="document-details">
-              <AccordionTrigger>Document Details</AccordionTrigger>
-              <AccordionContent>
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div>
-                    {/* <h3 className="font-semibold mb-2">
-                      Duration and Termination
-                    </h3>
-                    <p>{analysisResults.relevantTimeline}</p> */}
-                    <strong>Points for Clarifications</strong>
-                    <p>{analysisResults.pointsForClarifications}</p>
-                  </div>
-                  <div>
-                    {/* <h3 className="font-semibold mb-2">Legal Informatiob</h3> */}
-                    <strong>Consistency</strong>
-                    <p>{analysisResults.dataConsistency}</p>
-                  </div>
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-          </>
-        )}
+                <Card className="border shadow-sm">
+  <CardHeader>
+    <CardTitle>Relevant Metrics</CardTitle>
+  </CardHeader>
+  <CardContent className="space-y-2">
+    {analysisResults.relevantMetrics?.map((metricObj, index) => (
+      <motion.div
+        key={index}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: index * 0.1 }}
+      >
+        <div className="flex flex-col">
+          <span className="font-semibold">{metricObj.metric}</span>
+          <span>
+            {metricObj.value} {metricObj.units}
+          </span>
+        </div>
+      </motion.div>
+    ))}
+  </CardContent>
+</Card>
+
+                
+                <Card className="border shadow-sm">
+                  <CardHeader>
+                    <CardTitle>Recommendations</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                    {analysisResults.recommendations?.map((recommendation, index) => (
+                      <motion.div
+                        key={index}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: index * 0.1 }}
+                      >
+                        {recommendation}
+                      </motion.div>
+                    ))}
+                  </CardContent>
+                </Card>
+              </div>,
+              t("premium.upgradeToViewDetailedAnalysis", "Upgrade to view detailed analysis and recommendations")
+            )}
+          </AccordionContent>
+        </AccordionItem>
       </Accordion>
+
+      <Card className="border shadow-sm">
+        <CardHeader>
+          <CardTitle>Additional Details</CardTitle>
+        </CardHeader>
+        <CardContent className="grid md:grid-cols-2 gap-4 p-6">
+          <div>
+            <h3 className="font-semibold mb-2">Points for Clarification</h3>
+            <p>{analysisResults.pointsForClarifications}</p>
+          </div>
+          <div>
+            <h3 className="font-semibold mb-2">Data Consistency</h3>
+            <p>{analysisResults.dataConsistency}</p>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }

@@ -14,6 +14,7 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 import { cn } from "@/lib/utils"; // Assuming you have a utility for conditional class names
+import { useTranslation } from "react-i18next";
 
 interface OverallScoreChartProps {
   overallScore: number;
@@ -46,7 +47,7 @@ const CustomLabel = ({
   const getScore = (): ScoreResult => {
     if (overallScore > 70) return { color: "fill-green-500", text: "Good" };
     if (overallScore < 50) return { color: "fill-red-500", text: "Bad" };
-    return { color: "fill-yellow-500", text: "Average" };
+    return { color: "fill-yellow-600", text: "Average" };
   };
 
   const scoreTrend = getScore();
@@ -81,16 +82,18 @@ export default function OverallScoreChart({
   docType, // Receive docType as a prop
   createdAt, // Receive createdAt as a prop
 }: OverallScoreChartProps) {
+  const {t } = useTranslation(); // Assuming you have a translation function
+
   const getScoreColor = (): string => {
     if (overallScore > 70) return "hsl(var(--chart-2))"; // Greenish color
     if (overallScore < 50) return "hsl(var(--chart-1))"; // Reddish color
-    return "hsl(var(--warning))"; // Yellowish color
+    return "hsl(var(--chart-4))"; // Yellowish color
   };
 
   const getConcernColor = (scoreColor: string): string => {
     if (scoreColor === "hsl(var(--chart-2))") return "hsl(var(--chart-1))"; // If score is good (greenish), concerns are reddish
     if (scoreColor === "hsl(var(--chart-1))") return "hsl(var(--chart-2))"; // If score is bad (reddish), concerns are greenish
-    return "hsl(var(--secondary))"; // If score is average (yellowish), concerns are a secondary color
+    return "hsl(var(--chart-2))"; // If score is average (yellowish), concerns are a secondary color
   };
 
   const scoreColor = getScoreColor();
@@ -98,12 +101,12 @@ export default function OverallScoreChart({
 
   const pieChartData: PieChartData[] = [
     {
-      name: "Concerns",
+      name: t("concerns"),
       value: 100 - overallScore,
       fill: concernColor,
     },
     {
-      name: "Reassurances",
+      name: t("reassurance"),
       value: overallScore,
       fill: scoreColor,
     },
@@ -124,7 +127,7 @@ export default function OverallScoreChart({
   } satisfies ChartConfig;
 
   return (
-    <Card className="flex flex-col">
+    <Card className="flex flex-col border-0 shadow-none">
       <CardHeader className="items-center pb-0">
         <CardTitle>{docType}</CardTitle>
         <CardDescription>

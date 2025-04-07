@@ -178,7 +178,7 @@ export default function UserDocuments() {
 
   const highConcernDocuments =
     documents?.filter((document) =>
-      document.concerns.some((concern) => concern.severity === "high")
+      document.concerns.some((concern) => concern.concernLevel === "high")
     ).length ?? 0;
 
   return (

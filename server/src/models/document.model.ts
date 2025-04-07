@@ -4,13 +4,13 @@ import { IUser } from "./user.model";
 interface IConcern {
   concern: string;
   explanation: string;
-  severity: "low" | "medium" | "high";
+  concernLevel: "low" | "medium" | "high";
 }
 
 interface IReassurance {
   reassurance: string;
   explanation: string;
-  impact: "low" | "medium" | "high";
+  significance: "low" | "medium" | "high";
 }
 
 interface IRelevantMetric {
@@ -27,6 +27,7 @@ export interface IDocumentAnalysis extends Document {
   summary: string;
   recommendations: string[];
   keyFindings: string[];
+  specificFindings: string[];
   dataConsistency: string;
   pointsForClarifications: string[];
   overallScore: number;
@@ -52,11 +53,12 @@ export interface IDocumentAnalysis extends Document {
 const DocumentAnalysisSchema: Schema = new Schema({
   userId: { type: Schema.Types.ObjectId, ref: "User", required: true },
   documentText: { type: String, required: true },
-  concerns: [{ concern: String, explanation: String, severity: String }],
-  reassurances: [{ reassurance: String, explanation: String, impact: String }],
+  concerns: [{ concern: String, explanation: String, concernLevel: String }],
+  reassurances: [{ reassurance: String, explanation: String, significance: String }],
   summary: { type: String, required: true },
   recommendations: [{ type: String }],
   keyFindings: [{ type: String }],
+  specificFindings: { type: String },
   dataConsistency: { type: String },
   pointsForClarifications: [{ type: String }],
   overallScore: { type: Number, min: 0, max: 100 },
