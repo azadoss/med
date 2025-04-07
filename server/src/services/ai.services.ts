@@ -136,7 +136,7 @@ export const detectDocumentType = async (
 ): Promise<string> => {
   const prompt = `
     Analyze the following file document and determine the type of document it is.
-    Provide only the document type as a single string (e.g., "Blood", "Lipid", "Glucose", "Genetic", etc.).
+    Provide only the document type as a single string (e.g., "Hematology", "Biochemistry", "Glucose", "Genetic", etc.).
     Do not include any additional explanation or text.
 
     Document text:

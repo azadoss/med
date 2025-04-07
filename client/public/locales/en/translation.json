@@ -362,6 +362,7 @@
   },
   "chart": {
     "value": "Value",
+    "description": "This score represents the overall concern and reassurances",
     "score": {
       "excellent": "Excellent",
       "very_good": "Very Good",

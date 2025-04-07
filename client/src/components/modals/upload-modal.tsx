@@ -35,7 +35,7 @@ export function UploadModal({
 
   // State now tracks multiple files and their detected types
   const [files, setFiles] = useState<File[]>([]);
-  const [detectedTypes, setDetectedTypes] = useState<string[]>([]);
+  const [detectedType, setDetectedType] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
   const [step, setStep] = useState<"upload" | "detecting" | "confirm" | "processing" | "done">("upload");
 
@@ -72,17 +72,15 @@ export function UploadModal({
     if (files.length > 0) {
       setStep("detecting");
       try {
-        const detected = await Promise.all(
-          files.map(async (file) => {
-            const formData = new FormData();
-            formData.append("document", file);
-            const response = await api.post<{ detectedType: string }>(`/documents/detect-type`, formData, {
-              headers: { "Content-Type": "multipart/form-data" },
-            });
-            return response.data.detectedType;
-          })
+        const formData = new FormData();
+        files.forEach(file => formData.append("document", file));
+        
+        const response = await api.post<{ detectedType: string }>(
+          `/documents/detect-type`, 
+          formData, 
+          { headers: { "Content-Type": "multipart/form-data" } }
         );
-        setDetectedTypes(detected);
+        setDetectedType(response.data.detectedType);
         setStep("confirm");
       } catch (err) {
         console.error(err);
@@ -94,29 +92,24 @@ export function UploadModal({
 
   // Upload (analyze) all files after confirmation
   const handleAnalyzeDocument = async () => {
-    if (files.length > 0 && detectedTypes.length === files.length) {
+    if (files.length > 0 && detectedType) {
       setStep("processing");
       try {
-        const results = await Promise.all(
-          files.map(async (file, index) => {
-            const formData = new FormData();
-            formData.append("document", file);
-            formData.append("docType", detectedTypes[index]);
-            const response = await api.post(`/documents/analyze`, formData, {
-              headers: { "Content-Type": "multipart/form-data" },
-            });
-            return response.data;
-          })
-        );
-        // Optionally, you can store all results or merge them as needed.
-        // For now, we just store the first result as an example.
-        setAnalysisResults(results[0]);
-        setStep("done");
-        onUploadComplete();
-      } catch (err) {
-        console.error(err);
-        setError("Failed to upload document(s)");
-        setStep("upload");
+        const formData = new FormData();
+        files.forEach(file => formData.append("document", file));
+        formData.append("docType", detectedType);
+  
+        const response = await api.post(`/documents/analyze`, formData, {
+          headers: { "Content-Type": "multipart/form-data" },
+        });
+        
+        setAnalysisResults(response.data);
+      setStep("done");
+      onUploadComplete();
+    } catch (err) {
+      console.error(err);
+      setError("Failed to analyze document");
+      setStep("upload");
       }
     }
   };
@@ -124,7 +117,7 @@ export function UploadModal({
   const handleClose = () => {
     onClose();
     setFiles([]);
-    setDetectedTypes([]);
+    setDetectedType(""); // Reset detectedType to an empty string
     setError(null);
     setStep("upload");
   };
@@ -199,22 +192,24 @@ export function UploadModal({
       }
       case "confirm": {
         return (
-          <AnimatePresence>
-            <motion.div>
-              <div className="flex flex-col space-y-4 mb-4">
-                <p className="mb-4">
-                  {t("analysis.detectedDescription", "We have identified the types of the documents you uploaded. This helps us tailor the analysis to your specific needs.")}
-                </p>
-                <ul className="list-disc ml-6">
-                  {files.map((file, idx) => (
-                    <li key={idx} className="mt-2">
-                      <span className="font-semibold">{file.name}</span>: {detectedTypes[idx]}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-4">{t("analysis.confirmation", "Would you like to analyze these documents with AI?")}</p>
-              </div>
-              <div className="flex space-x-4 mt-4">
+          <motion.div>
+            <div className="flex flex-col space-y-4 mb-4">
+              <p className="mb-4">
+                {t("analysis.detectedDescription")}
+              </p>
+              <ul className="list-disc ml-6">
+                {files.map((file, idx) => (
+                  <li key={idx} className="mt-2">
+                    <span className="font-semibold">{file.name}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4">
+                ADasfafsdf Detected document type: {detectedType}
+              </p>
+              <p className="mt-4">{t("analysis.confirmation", "Would you like to analyze these documents with AI?")}</p>
+            </div>
+            <div className="flex space-x-4 mt-4">
                 <Button onClick={handleAnalyzeDocument}>
                   {t("analysis.start", "Start Analysis")}
                 </Button>
@@ -222,8 +217,7 @@ export function UploadModal({
                   {t("analysis.tryAnotherFile", "Try Another Document")}
                 </Button>
               </div>
-            </motion.div>
-          </AnimatePresence>
+          </motion.div>
         );
       }
       case "processing": {

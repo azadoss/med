@@ -45,8 +45,11 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { useTranslation } from "react-i18next";
 
 export default function UserDocuments() {
+  const { i18n } = useTranslation();
+
   const { data: documents } = useQuery<DocumentAnalysis[]>({
     queryKey: ["user-documents"],
     queryFn: () => fetchUserDocuments(),
@@ -57,24 +60,45 @@ export default function UserDocuments() {
 
   const documentTypeColors: { [key: string]: string } = {
     Genetic: "bg-blue-100 text-blue-800 hover:bg-blue-200",
-    "Generic Test":
-      "bg-green-100 text-green-800 hover:bg-green-200",
+    "Generic Test": "bg-green-100 text-green-800 hover:bg-green-200",
     Glucose: "bg-yellow-100 text-yellow-800 hover:bg-yellow-200",
-    Lipid: "bg-emerald-100 text-emerald-800 hover:bg-emerald-200",
-    Blood: "bg-pink-100 text-pink-800 hover:bg-pink-200",
+    Biochemistry: "bg-emerald-100 text-emerald-800 hover:bg-emerald-200",
+    Hematology: "bg-pink-100 text-pink-800 hover:bg-pink-200",
     Other: "bg-gray-100 text-gray-800 hover:bg-gray-200",
   };
 
   const columns: ColumnDef<DocumentAnalysis>[] = [
     {
-      accessorKey: "_id",
+      accessorKey: "createdAt", // Ensure this key matches your data
       header: ({ column }) => {
-        return <Button variant={"ghost"}>Document ID</Button>;
+        return <Button variant={"ghost"}>Created</Button>;
       },
-      cell: ({ row }) => (
-        <div className="font-medium">{row.getValue<string>("_id")}</div>
-      ),
+      cell: ({ row }) => {
+        const createdAt = row.getValue<string>("createdAt");
+        // Use the current language from i18n as the locale
+        const formattedDate = new Date(createdAt).toLocaleDateString(
+          i18n.language,
+          {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            hour: "numeric",
+            minute: "numeric",
+          }
+        );
+
+        return <div className="font-medium">{formattedDate}</div>;
+      },
     },
+    // {
+    //   accessorKey: "_id",
+    //   header: ({ column }) => {
+    //     return <Button variant={"ghost"}>Document ID</Button>;
+    //   },
+    //   cell: ({ row }) => (
+    //     <div className="font-medium">{row.getValue<string>("_id")}</div>
+    //   ),
+    // },
     {
       accessorKey: "overallScore",
       header: ({ column }) => {

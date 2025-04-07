@@ -82,7 +82,7 @@ export default function OverallScoreChart({
   docType, // Receive docType as a prop
   createdAt, // Receive createdAt as a prop
 }: OverallScoreChartProps) {
-  const {t } = useTranslation(); // Assuming you have a translation function
+  const { t, i18n } = useTranslation(); // Assuming you have a translation function
 
   const getScoreColor = (): string => {
     if (overallScore > 70) return "hsl(var(--chart-2))"; // Greenish color
@@ -131,7 +131,7 @@ export default function OverallScoreChart({
       <CardHeader className="items-center pb-0">
         <CardTitle>{docType}</CardTitle>
         <CardDescription>
-          {new Date(createdAt).toLocaleDateString("en-US", {
+          {new Date(createdAt).toLocaleDateString(i18n.language, {
             year: "numeric",
             month: "long",
             day: "numeric",
@@ -171,8 +171,7 @@ export default function OverallScoreChart({
       </CardContent>
       <CardFooter className="flex-col gap-2 text-sm">
         <div className="leading-none text-muted-foreground text-center">
-          This score represents the overall concern and reassurances identified
-          in the data.{/* TODO Translate */}
+          {t("chart.description")}
         </div>
       </CardFooter>
     </Card>

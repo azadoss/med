@@ -7,7 +7,13 @@ export function HeroSection() {
   const { openModal } = useModalStore();
 
   return (
-    <section className="w-full py-12 md:py-18 lg:py-24 bg-gradient-to-b from-background to-background/80">
+    <section className="w-full py-12 md:py-18 lg:py-24 bg-gradient-to-b from-background to-background/80"
+    style={{
+      backgroundImage: "url('/assets/hero-bg.jpg')",
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+    }}
+    >
       <div className="container px-4 md:px-6 flex flex-col items-center max-w-6xl mx-auto">
         <div className="text-center mb-1 w-full">
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl xl:text-6xl/none bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/80 mb-4">
