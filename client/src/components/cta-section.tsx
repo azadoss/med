@@ -1,12 +1,11 @@
 // components/cta-section.tsx
 "use client";
-import { useModalStore } from "@/store/zustand";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { googleSignIn } from "./modals/connect-account-modal";
 
 export function CtaSection() {
   const { t}  = useTranslation('CTA');
-  const { openModal } = useModalStore();
   
   return (
     <section id="cta" className="py-20 bg-[#0088FF] text-white">
@@ -21,7 +20,7 @@ export function CtaSection() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           className="bg-white text-[#0088FF] px-8 py-4 rounded-full text-lg font-semibold shadow-lg"
-          onClick={() => openModal("connectAccountModal")}
+          onClick={googleSignIn}
         >
           {t('cta_section.cta_button')}
         </motion.button>

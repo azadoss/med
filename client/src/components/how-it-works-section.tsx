@@ -24,7 +24,7 @@ export function HowItWorksSection() {
     },
   ];
   return (
-    <section id="how-it-works" className="py-12 md:py-18 lg:py-24">
+    <section id="how-it-works" className="py-12 md:py-20 lg:py-32  mt-6">
       <div className="container px-4 md:px-6 flex flex-col items-center max-w-6xl mx-auto">
         <div className="text-center w-full">
           <motion.h2

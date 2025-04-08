@@ -12,13 +12,12 @@ import Link from "next/link";
 import { Icons } from "./icons";
 import { logout } from "@/lib/api";
 import { useRouter } from "next/navigation";
-import { useModalStore } from "@/store/zustand";
 import { t } from "i18next";
+import { googleSignIn } from "../modals/connect-account-modal";
 
 export function UserButton() {
   const router = useRouter();
   const { user } = useCurrentUser();
-  const { openModal } = useModalStore();
 
   const handleLogout = async () => {
     await logout();
@@ -70,7 +69,7 @@ export function UserButton() {
         </>
       ) : (
         <>
-          <Button onClick={() => openModal("connectAccountModal")}>
+          <Button onClick={googleSignIn}>
             {/* {t("sign_in")} */}
             {t("nav.cta_button")}
           </Button>

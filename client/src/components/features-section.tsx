@@ -14,7 +14,7 @@ export function FeaturesSection() {
 
   return (
  
-    <section id="features" className="sm:py-12 md:py-24 lg:py-32">
+    <section id="features" className="sm:py-12 md:py-24 lg:py-32 mt-6">
       <div className="container px-4 md:px-6 flex flex-col items-center max-w-6xl mx-auto">
         <motion.h2
           className="text-3xl font-bold text-center mb-4"

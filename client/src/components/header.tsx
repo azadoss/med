@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react"; // Import useState
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,7 +9,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { Button } from "./ui/button";
 import { UserButton } from "./shared/user-button";
-import { Globe } from "lucide-react";
+import { Globe, Menu, X } from "lucide-react"; // Import Menu and X icons
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -148,6 +149,7 @@ export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const { t, i18n } = useTranslation();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false); // State for mobile menu
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
@@ -159,19 +161,21 @@ export function Header() {
     }
   };
 
+  const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
+
   return (
-    <header className="px-14 top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
+    <header className="sticky px-4 sm:px-6 md:px-14 top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
       <div className="container flex h-16 items-center justify-between">
         {/* Left: Logo */}
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center"> {/* Removed space-x-3 for better mobile spacing */}
           <Link href={`/`} className="flex items-center space-x-3">
             <Image src={logo} alt="Logo" width={32} height={32} />
             <span className="text-xl font-bold">{t('nav.brand')}</span>
           </Link>
         </div>
 
-        {/* Center: Navigation Links */}
-        <nav className="flex items-center space-x-7 font-medium">
+        {/* Center: Desktop Navigation Links (Hidden on Mobile) */}
+        <nav className="hidden md:flex items-center space-x-7 font-medium">
           {navItems.map((item) => (
             <Link
               key={item.key}
@@ -186,8 +190,8 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Right: Language Switcher & User Button */}
-        <div className="flex items-center space-x-4">
+        {/* Right: Desktop Language Switcher & User Button (Hidden on Mobile) */}
+        <div className="hidden md:flex items-center space-x-4">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon">
@@ -219,7 +223,75 @@ export function Header() {
           </DropdownMenu>
           <UserButton />
         </div>
+
+        {/* Mobile Menu Button (Visible on Mobile) */}
+        <div className="md:hidden">
+          <Button variant="ghost" size="icon" onClick={toggleMobileMenu}>
+            {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            <span className="sr-only">{isMobileMenuOpen ? t("close_menu") : t("open_menu")}</span>
+          </Button>
+        </div>
       </div>
+
+      {/* Mobile Menu Overlay */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden absolute top-16 left-0 w-full bg-background/95 backdrop-blur border-t border-b shadow-lg">
+          <nav className="flex flex-col items-center space-y-4 py-4">
+            {navItems.map((item) => (
+              <Link
+                key={item.key}
+                href={item.href}
+                className={cn(
+                  "text-lg transition-colors hover:text-foreground/80 w-full text-center py-2",
+                  pathname === item.href ? "text-foreground font-semibold" : "text-foreground/60",
+                  "hover:bg-muted" // Add hover background for better UX
+                )}
+                onClick={toggleMobileMenu} // Close menu on link click
+              >
+                {t(item.key)}
+              </Link>
+            ))}
+          </nav>
+          {/* Mobile Language Switcher & User Button */}
+          <div className="flex flex-col items-center space-y-4 py-4 border-t">
+             <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="flex items-center gap-2">
+                  <Globe className="h-[1.2rem] w-[1.2rem]" />
+                  <span>{t("change_language")}</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="center" className="!min-w-[auto] w-[fit-content] px-3">
+                {[
+                  { code: "en", flag: <USFlag /> },
+                  { code: "es", flag: <ESFlag /> },
+                  { code: "ru", flag: <RUFlag /> },
+                  { code: "kk", flag: <KZFlag /> },
+                ].map((lang) => (
+                  <DropdownMenuItem
+                    key={lang.code}
+                    onSelect={() => {
+                      changeLanguage(lang.code);
+                      toggleMobileMenu(); // Close menu on language change
+                    }}
+                    disabled={i18n.language === lang.code}
+                    className={cn(
+                      "cursor-pointer rounded-md p-2 text-sm flex items-center gap-2",
+                      "hover:bg-[#9CCAFD]/10 focus:bg-[#9CCAFD]/10",
+                      i18n.language === lang.code && "bg-[#9CCAFD]/20"
+                    )}
+                  >
+                    {lang.flag}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <div onClick={toggleMobileMenu}> {/* Wrap UserButton to close menu */}
+              <UserButton />
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

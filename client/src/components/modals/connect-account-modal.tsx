@@ -16,7 +16,7 @@ import { Loader2 } from "lucide-react";
 import { Checkbox } from "../ui/checkbox";
 import { Label } from "../ui/label";
 
-function googleSignIn(): Promise<void> {
+export function googleSignIn(): Promise<void> {
   return new Promise((resolve) => {
     window.location.href = `${process.env.NEXT_PUBLIC_API_URL}/auth/google`;
     resolve();

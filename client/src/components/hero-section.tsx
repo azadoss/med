@@ -1,10 +1,9 @@
 import { Button } from "./ui/button";
 import { useTranslation } from "react-i18next"; // Re-import useTranslation
-import { useModalStore } from "@/store/zustand";
+import { googleSignIn } from "./modals/connect-account-modal";
 
 export function HeroSection() {
   const { t } = useTranslation(); // Use the hook again
-  const { openModal } = useModalStore();
 
   return (
     <section className="w-full py-12 md:py-18 lg:py-24 bg-gradient-to-b from-background to-background/80"
@@ -28,7 +27,7 @@ export function HeroSection() {
             <Button
               className="inline-flex items-center justify-center text-lg rounded-full py-7 px-10"
               size={"lg"}
-              onClick={() => openModal("connectAccountModal")}
+              onClick={googleSignIn}
             >
               {t('hero.cta_button')}
             </Button>

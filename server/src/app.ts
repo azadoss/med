@@ -18,6 +18,7 @@ import paymentsRoute from "./routes/payments";
 import { handleWebhook } from "./controllers/payment.controller";
 
 const app = express();
+app.set('trust proxy', 1); // Adjust the number if behind multiple proxies, but 1 is common for Nginx
 
 mongoose
   .connect(process.env.MONGODB_URI!)

@@ -11,8 +11,8 @@ import {
 } from "../ui/card";
 import { Button } from "../ui/button";
 import Link from "next/link";
-import { useModalStore } from "@/store/zustand";
 import { t } from "i18next";
+import { googleSignIn } from "../modals/connect-account-modal";
 
 export function ProtectedLayout({ children }: { children: React.ReactNode }) {
   const { user, isLoading } = useCurrentUser();
@@ -39,8 +39,6 @@ export function ProtectedLayout({ children }: { children: React.ReactNode }) {
 }
 
 export default function AuthCard() {
-  const { openModal } = useModalStore();
-
   return (
     <Card className="w-full max-w-3xl mx-auto">
       <div className="flex flex-col sm:flex-row">
@@ -62,7 +60,7 @@ export default function AuthCard() {
                 <Button className="w-full"variant={"outline"}>{t("back")}</Button>
               </Link>
               <Button
-                onClick={() => openModal("connectAccountModal")}
+                onClick={googleSignIn}
                 className="flex-1"
                 variant={"default"}
               >

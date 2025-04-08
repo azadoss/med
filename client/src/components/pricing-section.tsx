@@ -15,12 +15,11 @@ import {
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { useModalStore } from "@/store/zustand"; // Your Zustand store hook
 import { Check, Loader2 } from "lucide-react"; // Import Check and Loader2 icons
+import { googleSignIn } from "./modals/connect-account-modal";
 
 export function PricingSection() {
   const { t } = useTranslation();
-  const { openModal } = useModalStore();
   const [isUpgrading, setIsUpgrading] = useState(false); // State for loading indicator
 
   const handleUpgrade = async () => {
@@ -67,7 +66,7 @@ export function PricingSection() {
 
   return (
     // Added more padding
-    <section id="pricing" className="py-16 md:py-24 lg:py-32 bg-gray-50 dark:bg-black">
+    <section id="pricing" className="py-16 md:py-24 lg:py-32  mt-6 dark:bg-black">
       <div className="container mx-auto px-4 text-center">
         <motion.h2
           className="text-3xl md:text-4xl font-bold mb-4 text-gray-900 dark:text-gray-100"
@@ -97,7 +96,7 @@ export function PricingSection() {
             period={t("lifetime", "Forever")} // Assuming 'lifetime' means free forever
             features={basicFeatures} // Use specific features
             buttonText={t("get_started", "Get Started Free")}
-            onButtonClick={() => { openModal("connectAccountModal"); }} // Ensure this modal name is correct in your Zustand store
+            onButtonClick={googleSignIn}
           />
           {/* Premium Plan Card */}
           <PricingCard
