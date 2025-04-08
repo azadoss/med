@@ -142,10 +142,10 @@
     "cta_button": "Start Free Analysis"
   },
   "hero": {
-    "headline": "Actionable Insights in Minutes",
-    "subheadline": "Get a Free AI-Powered Analysis of Your Medical Data — Limited to the First 100 Submissions This Month.",
+    "headline": "Fast Medical Data Analysis",
+    "subheadline": "Get a free AI-powered review of your medical data — available only for the first 100 submissions this month",
     "cta_button": "Start My Free Analysis",
-    "risk_reversal": "No credit card required. One time purchase for Lifetime access."
+    "risk_reversal": "No credit card required"
   },
   "features": {
     "title": "Unlock Deeper Insights with Anamnes AI",
@@ -208,9 +208,9 @@
     "partner_alt_text": "Partner Logo"
   },
   "cta_section": {
-    "title": "Ready to Accelerate Your Medical Insights?",
-    "description": "Claim your free medical data analysis today and experience the power of Anamnes AI.",
-    "cta_button": "Start My Free Analysis →",
+    "title": "Ready to Improve Your Health?",
+    "description": "Claim your free medical data analysis today with Anamnes AI.",
+    "cta_button": "Start My Free Analysis",
     "risk_reversal": "No credit card required. One time purchase for Lifetime access."
   },
   "competitor_contrast": {

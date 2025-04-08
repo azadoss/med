@@ -11,7 +11,7 @@ router.get(
 router.get(
   "/google/callback",
   // Revert failureRedirect to original path
-  passport.authenticate("google", { failureRedirect: "/login" }), // Assuming /login is the client route
+  passport.authenticate("google", { failureRedirect: "/login", session: true }), // Assuming /login is the client route
   (req, res) => {
     // Revert success redirect to original path
     res.redirect(`${process.env.CLIENT_URL}/dashboard`);
