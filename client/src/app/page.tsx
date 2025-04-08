@@ -8,10 +8,12 @@ import { HeroSection } from "@/components/hero-section";
 import { HowItWorksSection } from "@/components/how-it-works-section";
 import { PricingSection } from "@/components/pricing-section";
 import TestimonialsSection from "@/components/testimonials-section";
+import GoogleAnalytics from "@/providers/google-analytics";
 
 export default function Home() {
   return (
     <>
+      <GoogleAnalytics />
       <HeroSection />
       <FeaturesSection />
       <HowItWorksSection />

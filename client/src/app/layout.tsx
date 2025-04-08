@@ -13,6 +13,7 @@ import "./globals.css";
 import { StructuredData } from "@/components/shared/structured-data";
 import { LanguageAlternates } from "@/components/shared/language-alternates";
 import { MetadataSync } from "@/components/shared/metadata-sync";
+import GoogleAnalytics from "@/providers/google-analytics";
 
 // Load fonts
 const geistSans = localFont({
@@ -44,6 +45,7 @@ export default function RootLayout({
   return (
     <html lang={lang}>
       <head>
+        <GoogleAnalytics />
         <LanguageAlternates />
         <StructuredData />
       </head>
