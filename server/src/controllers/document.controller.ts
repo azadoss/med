@@ -110,7 +110,7 @@ export const analyzeDocument = async (req: Request, res: Response) => {
       docType,
       ...(analysis as Partial<IDocumentAnalysis>),
       language: "",
-      aiModel: "gemini-2.0-flash",
+      aiModel: "gemini-2.0-flash-thinking-exp-01-21",
     });
 
     res.json(savedAnalysis);

@@ -10,7 +10,7 @@ import * as path from "path";
 import { google } from "googleapis";
 import * as tesseract from "node-tesseract-ocr";
 
-const AI_MODEL = "gemini-2.0-flash";
+const AI_MODEL = "gemini-2.0-flash-thinking-exp-01-21";
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!);
 const aiModel = genAI.getGenerativeModel({ model: AI_MODEL });
 
@@ -156,20 +156,20 @@ export const analyzeDocumentWithAI = async (
   let prompt;
   if (tier === "premium") {
     prompt = `
-    Analyze the following medical data provided in ${docType} (e.g., patient symptoms, lab results, imaging report summary, clinical notes) and output the analysis in the dominant language used in the text. Use only the language that is most prevalent in the original content and do not translate any parts of the text.
+    Analyze the following medical data provided in ${docType} (e.g., patient symptoms, lab results, imaging report summary, clinical notes) and output the analysis in the dominant language used in the text. Do not translate any parts of the text.
 
-    1.  Potential Health Concerns: A list of at least 10 potential health concerns, adverse findings, or areas of concern indicated by the data. Include a brief explanation and an estimated level of concern (Low, Medium, High) based *only* on the provided information.
-    2.  Positive or Reassuring Findings: A list of any positive indicators, normal results, or findings that might be considered reassuring based on the data. Include a brief explanation and their potential significance (Low, Medium, High).
+    1.  Health Concerns: A list of at least 10 potential health concerns, adverse findings, or areas of concern indicated by the data. Include a brief explanation and an estimated level of concern (Low, Medium, High) based *only* on the provided information.
+    2.  Reassuring Findings: A list of any positive indicators, normal results, or findings that might be considered reassuring based on the data. Include a brief explanation and their potential significance (Low, Medium, High).
     3.  Comprehensive Summary: A concise summary of the provided medical data, highlighting key information points.
-    4.  Potential Next Steps or Investigations: A list of potential follow-up actions, tests, or investigations that a healthcare professional *might* consider based on the analysis. These are *not* recommendations, but possibilities derived from the data.
-    5.  Key Findings and Abnormalities: A list identifying the most critical data points, abnormal results, or significant observations within the provided information.
-    6.  Data Consistency and Completeness: An assessment of the provided data's apparent consistency and completeness. Note any obvious gaps, contradictions, or ambiguities.
-    7.  Points for Clarification or Follow-up: A list of specific questions or points that might require clarification from the patient or referring physician, or areas needing further detail.
-    8.  Relevant Timeline or Duration: Summarize any information related to the duration of symptoms, onset of condition, or relevant medical history timelines, if present in the data.
+    4.  Next Steps: A list of potential follow-up actions, tests, or investigations that a healthcare professional *might* consider based on the analysis. These are *not* recommendations, but possibilities derived from the data.
+    5.  Key Findings: A list identifying the most critical data points, abnormal results, or significant observations within the provided information.
+    6.  Data Consistency: An assessment of the provided data's apparent consistency and completeness. Note any obvious gaps, contradictions, or ambiguities.
+    7.  Points for Clarification: A list of specific questions or points that might require clarification from the patient or referring physician, or areas needing further detail.
+    8.  Relevant Timeline: Summarize any information related to the duration of symptoms, onset of condition, or relevant medical history timelines, if present in the data.
     9.  Differential Diagnoses Considerations: Based *only* on the provided data, list potential conditions or diagnoses that a healthcare professional *might* consider (differential diagnoses). This is purely informational based on pattern matching and not an actual diagnosis.
-    10. Relevant Biomarkers or Metrics: List any specific biomarkers, vital signs, or quantitative measurements mentioned in the data, along with their values if provided.
+    10. Relevant Metrics: List any specific biomarkers, vital signs, or quantitative measurements mentioned in the data, along with their values if provided.
     11. Context-Specific Findings: Summarize findings particularly relevant to the type of data provided (e.g., specific EKG interpretations, key values from blood work, specific observations from imaging).
-    12. Overall Assessment Impression: Provide a general impression based *solely* on the data analysis with score from 1 to 100, with 100 being the highest. (e.g., "Data suggests need for urgent review," "Findings appear stable but require monitoring," "Data indicates multiple areas needing investigation"). 
+    12. Overall Assessment: Provide a general impression based *solely* on the data analysis with score from 1 to 100, with 100 being the highest. (e.g., "Data suggests need for urgent review," "Findings appear stable but require monitoring," "Data indicates multiple areas needing investigation"). 
     
     Format your response as a JSON object with the following structure:
     {
@@ -201,9 +201,9 @@ export const analyzeDocumentWithAI = async (
       `;
   } else {
     prompt = `
-    Analyze the following medical data provided in ${docType} (e.g., patient symptoms, lab results, imaging report summary, clinical notes) and output the analysis in the dominant language used in the text. Use only the language that is most prevalent in the original content and do not translate any parts of the text.
+    Analyze the following medical data provided in ${docType} (e.g., patient symptoms, lab results, imaging report summary, clinical notes) and output the analysis in the dominant language used in the text. Do not translate any parts of the text.
 
-    1.  Potential Health Concerns: Identify at least five potential health concerns, adverse findings, or areas of concern. For each, provide a brief explanation and assign an estimated level of concern (Low, Medium, High).
+    1.  Identify at least five potential health concerns, adverse findings, or areas of concern. For each, provide a brief explanation and assign an estimated level of concern (Low, Medium, High).
 
     2.  List any positive indicators or normal findings. Provide a brief explanation and note their significance (Low, Medium, High).
 
