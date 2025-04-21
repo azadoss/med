@@ -106,7 +106,7 @@ export default function OverallScoreChart({
       fill: concernColor,
     },
     {
-      name: t("reassurance"),
+      name: t("reassurances"),
       value: overallScore,
       fill: scoreColor,
     },

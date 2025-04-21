@@ -334,7 +334,15 @@
     "recommendations": "Recommendations",
     "reassurance": "Positive Reassurance",
     "concerns": "Key Concerns",
-    "highlights": "Highlights"
+    "highlights": "Highlights",
+    "keyFindings": "Key Findings",
+    "specificFindings": "Specific Findings",
+    "relevantMetrics": "Relevant Metrics",
+    "considerations": "Considerations",
+    "dataConsistency": "Data Consistency",
+    "pointsOfClarification": "Points of Clarification",
+    "individualNeeds": "Individual Needs",
+    "potentialInteractions": "Potential Interactions"
 
   },
   "premium": {
