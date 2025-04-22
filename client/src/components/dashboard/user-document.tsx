@@ -48,7 +48,7 @@ import {
 import { useTranslation } from "react-i18next";
 
 export default function UserDocuments() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const { data: documents } = useQuery<DocumentAnalysis[]>({
     queryKey: ["user-documents"],
@@ -120,7 +120,7 @@ export default function UserDocuments() {
     },
     {
       accessorKey: "docType",
-      header: "Document Type",
+      header: t("document_type", "Document Type"),
       cell: ({ row }) => {
         const docType = row.getValue("docType") as string;
         const colorClass =
@@ -208,15 +208,15 @@ export default function UserDocuments() {
   return (
     <div className="container mx-auto p-6 space-y-8">
       <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold">Your Documents</h1>
-        <Button onClick={() => setIsUploadModalOpen(true)}>New Document</Button>
+        <h1 className="text-3xl font-bold">{t('your_analysis', 'Your Analysis')}</h1>
+        <Button onClick={() => setIsUploadModalOpen(true)}>{t("new_analysis", "New Analysis")}</Button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Total Documents
+            {t("total_analysis", "Total Analysis")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -226,7 +226,7 @@ export default function UserDocuments() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Total Documents
+            {t("average", "Average Score")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -236,7 +236,7 @@ export default function UserDocuments() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              High Concern Documents
+              {t("HighConcernDocuments", "High Concern")}
             </CardTitle>
           </CardHeader>
           <CardContent>
