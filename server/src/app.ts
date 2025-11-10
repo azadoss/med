@@ -13,11 +13,12 @@ import "./config/passport";
 
 // routes
 import authRoute from "./routes/auth";
-import contractsRoute from "./routes/contracts";
+import documentsRoute from "./routes/documents";
 import paymentsRoute from "./routes/payments";
 import { handleWebhook } from "./controllers/payment.controller";
 
 const app = express();
+app.set('trust proxy', 1); // Adjust the number if behind multiple proxies, but 1 is common for Nginx
 
 mongoose
   .connect(process.env.MONGODB_URI!)
@@ -50,6 +51,7 @@ app.use(
     store: MongoStore.create({ mongoUrl: process.env.MONGODB_URI! }),
     cookie: {
       secure: process.env.NODE_ENV === "production",
+      // httpOnly: true, // Helps prevent XSS,
       sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       maxAge: 24 * 60 * 60 * 1000, // 24 hours
     },
@@ -60,7 +62,7 @@ app.use(passport.initialize());
 app.use(passport.session());
 
 app.use("/auth", authRoute);
-app.use("/contracts", contractsRoute);
+app.use("/documents", documentsRoute);
 app.use("/payments", paymentsRoute);
 
 const PORT = 8080;

@@ -10,6 +10,8 @@ import {
 import { Button } from "../ui/button";
 import Link from "next/link";
 import { UploadModal } from "../modals/upload-modal";
+import { t } from "i18next";
+import { CloudUpload } from "lucide-react";
 
 interface IEmptyStateProps {
   title: string;
@@ -31,13 +33,13 @@ export default function EmptyState({ title, description }: IEmptyStateProps) {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              <p>To recieive your analysis, you need to upload an PDF.</p>
+              <p>{t("format_support.description")}</p>
               <div className="bg-blue-50 border-l-4 border-blue-500 p-4">
                 <div className="flex items-center">
                   <p className="text-sm text-blue-700 text-left">
-                    <strong>Note:</strong>
+                    <strong>{t("format_support.title")}</strong>
                     <br />
-                    You can upload your contract in PDF or DXS format.
+                    {t("format_support.formats.added")}
                   </p>
                 </div>
               </div>
@@ -49,10 +51,11 @@ export default function EmptyState({ title, description }: IEmptyStateProps) {
                 onClick={() => setIsUploadModalOpen(true)}
                 className="w-full"
               >
-                Upload for Full Analysis
+              <CloudUpload className="mr-4"/> 
+               {t("upload_file")}
               </Button>
               <Button className="w-full" asChild variant="outline">
-                <Link href="/dashboard">Go to Dashboard</Link>
+                <Link href="/dashboard">{t("go_to_dashboard")}</Link>
               </Button>
             </div>
           </CardFooter>

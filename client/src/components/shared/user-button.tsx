@@ -12,12 +12,12 @@ import Link from "next/link";
 import { Icons } from "./icons";
 import { logout } from "@/lib/api";
 import { useRouter } from "next/navigation";
-import { useModalStore } from "@/store/zustand";
+import { t } from "i18next";
+import { googleSignIn } from "../modals/connect-account-modal";
 
 export function UserButton() {
   const router = useRouter();
   const { user } = useCurrentUser();
-  const { openModal } = useModalStore();
 
   const handleLogout = async () => {
     await logout();
@@ -51,26 +51,27 @@ export function UserButton() {
               <DropdownMenuItem asChild>
                 <Link href={"/dashboard"}>
                   <Icons.dashboard className="mr-2 size-4" />
-                  <span>Dashboard</span>
+                  <span>{t("dashboard")}</span>
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link href={"/dashboard/settings"}>
                   <Icons.settings className="mr-2 size-4" />
-                  <span>Settings</span>
+                  <span>{t("settings")}</span>
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem onClick={handleLogout}>
                 <Icons.logout className="mr-2 size-4" />
-                <span>Logout</span>
+                <span>{t("logout")}</span>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </>
       ) : (
         <>
-          <Button onClick={() => openModal("connectAccountModal")}>
-            Sign in
+          <Button onClick={googleSignIn}>
+            {/* {t("sign_in")} */}
+            {t("nav.cta_button")}
           </Button>
         </>
       )}

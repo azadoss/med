@@ -11,7 +11,8 @@ import {
 } from "../ui/card";
 import { Button } from "../ui/button";
 import Link from "next/link";
-import { useModalStore } from "@/store/zustand";
+import { t } from "i18next";
+import { googleSignIn } from "../modals/connect-account-modal";
 
 export function ProtectedLayout({ children }: { children: React.ReactNode }) {
   const { user, isLoading } = useCurrentUser();
@@ -38,8 +39,6 @@ export function ProtectedLayout({ children }: { children: React.ReactNode }) {
 }
 
 export default function AuthCard() {
-  const { openModal } = useModalStore();
-
   return (
     <Card className="w-full max-w-3xl mx-auto">
       <div className="flex flex-col sm:flex-row">
@@ -49,24 +48,24 @@ export default function AuthCard() {
         <div className="sm:w-3/4 p-4">
           <CardHeader className="space-y-1 px-0 pb-2">
             <CardTitle className="text-2xl font-bold">
-              Authentication required
+              {t("authentication_required")}
             </CardTitle>
             <CardDescription>
-              You need to be logged in to access this page.
+            {t("authentication_info")}
             </CardDescription>
           </CardHeader>
           <CardContent className="px-0 py-2">
             <div className="flex flex-col sm:flex-row gap-2">
-              <Button
-                onClick={() => openModal("connectAccountModal")}
-                className="flex-1"
-                variant={"outline"}
-              >
-                Continue with Google
-              </Button>
               <Link href={"/"} className="flex-1">
-                <Button className="w-full">Back to Home</Button>
+                <Button className="w-full"variant={"outline"}>{t("back")}</Button>
               </Link>
+              <Button
+                onClick={googleSignIn}
+                className="flex-1"
+                variant={"default"}
+              >
+                {t("google_auth")}
+              </Button>
             </div>
           </CardContent>
         </div>

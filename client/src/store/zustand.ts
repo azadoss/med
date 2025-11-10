@@ -1,11 +1,11 @@
 import { create } from "zustand";
 
-interface ContractStore {
+interface DocumentStore {
   analysisrResults: any;
   setAnalysisResults: (results: any) => void;
 }
 
-const useContractStore = create<ContractStore>((set) => ({
+const useDocumentStore = create<DocumentStore>((set) => ({
   analysisrResults: undefined,
   setAnalysisResults: (results) => set({ analysisrResults: results }),
 }));
@@ -26,4 +26,4 @@ const useModalStore = create<ModalState>((set, get) => ({
   isOpen: (key: string) => Boolean(get().modals[key]),
 }));
 
-export { useContractStore, useModalStore };
+export { useDocumentStore, useModalStore };

@@ -1,4 +1,4 @@
-import { ContractAnalysis } from "@/interfaces/contract.interface";
+import { DocumentAnalysis } from "@/interfaces/document.interface";
 import { api } from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -45,36 +45,60 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { useTranslation } from "react-i18next";
 
-export default function UserContracts() {
-  const { data: contracts } = useQuery<ContractAnalysis[]>({
-    queryKey: ["user-contracts"],
-    queryFn: () => fetchUserContracts(),
+export default function UserDocuments() {
+  const { t, i18n } = useTranslation();
+
+  const { data: documents } = useQuery<DocumentAnalysis[]>({
+    queryKey: ["user-documents"],
+    queryFn: () => fetchUserDocuments(),
   });
 
   const [sorting, setSorting] = useState<SortingState>([]);
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
 
-  const contractTypeColors: { [key: string]: string } = {
-    Employment: "bg-blue-100 text-blue-800 hover:bg-blue-200",
-    "Non-Disclosure Agreement":
-      "bg-green-100 text-green-800 hover:bg-green-200",
-    Sales: "bg-yellow-100 text-yellow-800 hover:bg-yellow-200",
-    Lease: "bg-emerald-100 text-emerald-800 hover:bg-emerald-200",
-    Services: "bg-pink-100 text-pink-800 hover:bg-pink-200",
+  const documentTypeColors: { [key: string]: string } = {
+    Genetic: "bg-blue-100 text-blue-800 hover:bg-blue-200",
+    "Generic Test": "bg-green-100 text-green-800 hover:bg-green-200",
+    Glucose: "bg-yellow-100 text-yellow-800 hover:bg-yellow-200",
+    Biochemistry: "bg-emerald-100 text-emerald-800 hover:bg-emerald-200",
+    Hematology: "bg-pink-100 text-pink-800 hover:bg-pink-200",
     Other: "bg-gray-100 text-gray-800 hover:bg-gray-200",
   };
 
-  const columns: ColumnDef<ContractAnalysis>[] = [
+  const columns: ColumnDef<DocumentAnalysis>[] = [
     {
-      accessorKey: "_id",
+      accessorKey: "createdAt", // Ensure this key matches your data
       header: ({ column }) => {
-        return <Button variant={"ghost"}>Contract ID</Button>;
+        return <Button variant={"ghost"}>Created</Button>;
       },
-      cell: ({ row }) => (
-        <div className="font-medium">{row.getValue<string>("_id")}</div>
-      ),
+      cell: ({ row }) => {
+        const createdAt = row.getValue<string>("createdAt");
+        // Use the current language from i18n as the locale
+        const formattedDate = new Date(createdAt).toLocaleDateString(
+          i18n.language,
+          {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            hour: "numeric",
+            minute: "numeric",
+          }
+        );
+
+        return <div className="font-medium">{formattedDate}</div>;
+      },
     },
+    // {
+    //   accessorKey: "_id",
+    //   header: ({ column }) => {
+    //     return <Button variant={"ghost"}>Document ID</Button>;
+    //   },
+    //   cell: ({ row }) => (
+    //     <div className="font-medium">{row.getValue<string>("_id")}</div>
+    //   ),
+    // },
     {
       accessorKey: "overallScore",
       header: ({ column }) => {
@@ -95,21 +119,21 @@ export default function UserContracts() {
       },
     },
     {
-      accessorKey: "contractType",
-      header: "Contract Type",
+      accessorKey: "docType",
+      header: t("document_type", "Document Type"),
       cell: ({ row }) => {
-        const contractType = row.getValue("contractType") as string;
+        const docType = row.getValue("docType") as string;
         const colorClass =
-          contractTypeColors[contractType] || contractTypeColors["Other"];
+          documentTypeColors[docType] || documentTypeColors["Other"];
         return (
-          <Badge className={cn("rounded-md", colorClass)}>{contractType}</Badge>
+          <Badge className={cn("rounded-md", colorClass)}>{docType}</Badge>
         );
       },
     },
     {
       id: "actions",
       cell: ({ row }) => {
-        const contract = row.original;
+        const document = row.original;
 
         return (
           <DropdownMenu>
@@ -121,7 +145,7 @@ export default function UserContracts() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem>
-                <Link href={`/dashboard/contract/${contract._id}`}>
+                <Link href={`/dashboard/document/${document._id}`}>
                   View Details
                 </Link>
               </DropdownMenuItem>
@@ -129,7 +153,7 @@ export default function UserContracts() {
               <AlertDialog>
                 <AlertDialogTrigger asChild>
                   <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-                    <span className="text-destructive">Delete Contract</span>
+                    <span className="text-destructive">Delete Document</span>
                   </DropdownMenuItem>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
@@ -139,7 +163,7 @@ export default function UserContracts() {
                     </AlertDialogTitle>
                     <AlertDialogDescription>
                       This action cannot be undone. This will permanently delete
-                      your contract and remove your data from our servers.
+                      your document and remove your data from our servers.
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
@@ -156,7 +180,7 @@ export default function UserContracts() {
   ];
 
   const table = useReactTable({
-    data: contracts ?? [],
+    data: documents ?? [],
     columns,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
@@ -167,42 +191,42 @@ export default function UserContracts() {
     },
   });
 
-  const totalContracts = contracts?.length || 0;
+  const totalDocuments = documents?.length || 0;
   const averageScore =
-    totalContracts > 0
-      ? (contracts?.reduce(
-          (sum, contract) => sum + (contract.overallScore ?? 0),
+    totalDocuments > 0
+      ? (documents?.reduce(
+          (sum, document) => sum + (document.overallScore ?? 0),
           0
-        ) ?? 0) / totalContracts
+        ) ?? 0) / totalDocuments
       : 0;
 
-  const highRiskContracts =
-    contracts?.filter((contract) =>
-      contract.risks.some((risk) => risk.severity === "high")
+  const highConcernDocuments =
+    documents?.filter((document) =>
+      document.concerns.some((concern) => concern.concernLevel === "high")
     ).length ?? 0;
 
   return (
     <div className="container mx-auto p-6 space-y-8">
       <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold">Your Contracts</h1>
-        <Button onClick={() => setIsUploadModalOpen(true)}>New Contract</Button>
+        <h1 className="text-3xl font-bold">{t('your_analysis', 'Your Analysis')}</h1>
+        <Button onClick={() => setIsUploadModalOpen(true)}>{t("new_analysis", "New Analysis")}</Button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Total Contracts
+            {t("total_analysis", "Total Analysis")}
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{totalContracts}</div>
+            <div className="text-2xl font-bold">{totalDocuments}</div>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Total Contracts
+            {t("average", "Average Score")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -212,11 +236,11 @@ export default function UserContracts() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              High Risk Contracts
+              {t("HighConcernDocuments", "High Concern")}
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{highRiskContracts}</div>
+            <div className="text-2xl font-bold">{highConcernDocuments}</div>
           </CardContent>
         </Card>
       </div>
@@ -298,7 +322,7 @@ export default function UserContracts() {
   );
 }
 
-async function fetchUserContracts(): Promise<ContractAnalysis[]> {
-  const response = await api.get("/contracts/user-contracts");
+async function fetchUserDocuments(): Promise<DocumentAnalysis[]> {
+  const response = await api.get("/documents/user-documents");
   return response.data;
 }

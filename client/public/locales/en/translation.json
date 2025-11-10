@@ -1,0 +1,383 @@
+{
+  "app_name": "Anamnes AI",
+  "app_description": "AI-powered medical data analysis platform providing instant insights and recommendations.",
+  "welcome": "Welcome",
+  "dashboard": "Dashboard",
+  "settings": "Settings",
+  "upload_file": "Upload File",
+  "analyze": "Analyze",
+  "pricing": "Pricing",
+  "sign_in": "Sign In",
+  "sign_up": "Sign Up",
+  "logout": "Logout",
+  "change_language": "Change Language",
+  "language": "Language",
+  "pricing_title": "Choose Your Plan",
+  "pricing_subtitle": "Select a plan that fits your needs.",
+  "home": "Home",
+  "back": "Back",
+  "pricing_description": "Select a plan that fits your needs. You can always change it later.",
+  "pricing_monthly": "Monthly",
+  "pricing_yearly": "Yearly",
+  "pricing_basic": "Basic",
+  "pricing_pro": "Pro",
+  "pricing_enterprise": "Enterprise",
+  "pricing_basic_description": "Basic features for individuals and small teams.",
+  "pricing_pro_description": "Advanced features for growing teams.",
+  "pricing_enterprise_description": "Custom solutions for large organizations.",
+  "upgrade": "Upgrade",
+  "upgrade_now": "Upgrade Now",
+  "upgrade_to_premium": "Upgrade to Premium",
+  "upgrade_to_see": "Upgrade to Premium to see all .",
+  "get_started": "Get Started",
+  "learn_more": "Learn More",
+  "contact_us": "Contact Us",
+  "terms_of_service": "Terms of Service",
+  "privacy_policy": "Privacy Policy",
+  "about_us": "About Us",
+  "reviews": "Reviews",
+  "testimonials": "Testimonials",
+  "upload": "Upload",
+  "drag_and_drop": "Drag and drop your files here or click to upload.",
+  "file_type": "Supported file types: PDF, DOCX, TXT, XLSX, CVS, JPG, PNG.",
+  "file_size": "Maximum file size: 10MB.",
+  "upload_success": "File uploaded successfully.",
+  "upload_error": "Error uploading file. Please try again.",
+  "analyze_success": "Analysis completed successfully.",
+  "analyze_error": "Error analyzing file. Please try again.",
+  "document_summary": "Document Summary",
+  "document_details": "Document Details",
+  "reassurances": "reassurances",
+  "concerns": "concerns",
+  "reccommendations": "Recommendations",
+  "details": "Details",
+  "summary": "Summary",
+  "overview": "Overview",
+  "key_points": "Key Points",
+  "key_terms": "Key Terms",
+  "results": "Results",
+  "analysis_summary": "Analysis Summary",
+  "analysis_details": "Analysis Details",
+  "analysis_results": "Analysis Results",
+  "analysis_recommendations": "Analysis Recommendations",
+  "contract_analysis": "Contract Analysis",
+  "insights": "Insights",
+  "highlights": "Highlights",
+  "action_items": "Action Items",
+  "next_steps": "Next Steps",
+  "questions": "Questions",
+  "answers": "Answers",
+  "total_documents": "Total Documents",
+  "total_analysis": "Total Analysis",
+  "your_documents": "Your Documents",
+  "your_analysis": "Your Analysis",
+  "new_document": "New Document",
+  "new_analysis": "New Analysis",
+  "document_id": "Document ID",
+  "document_name": "Document Name",
+  "document_type": "Document Type",
+  "document_size": "Document Size",
+  "document_date": "Document Date",
+  "document_status": "Document Status",
+  "document_actions": "Document Actions",
+  "HighConcernDocuments": "High Concern Documents",
+  "view": "View",
+  "view_details": "View Details",
+  "view_analysis": "View Analysis",
+  "edit": "Edit",
+  "delete": "Delete",
+  "download": "Download",
+  "share": "Share",
+  "overall_score": "Overall Score",
+  "score": "Score",
+  "score_description": "Score Description",
+  "good": "Good",
+  "average": "Average",
+  "poor": "Poor",
+  "excellent": "Excellent",
+  "very_good": "Very Good",
+  "bad": "Bad",
+  "previous": "Previous",
+  "next": "Next",
+  "finish": "Finish",
+  "continue": "Continue",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "personal_info": "Personal Information",
+  "full_name": "Full Name",
+  "email": "Email",
+  "password": "Password",
+  "google_auth": "Sign in with Google",
+  "google_auth_info": "Your account is managed through Google. If you want to change your email, please contact us.",
+  "google_auth_error": "Error signing in with Google. Please try again.",
+  "google_auth_success": "Successfully signed in with Google.",
+  "plan_unlimited": "Get unlimted access forever",
+  "plan_unlimited_description": "Unlimited access to all features and updates.",
+  "plan_free_description": "Free plan with limited features.",
+  "plan_premium_description": "Premium plan with advanced features.",
+  "plan_basic": "Basic Plan",
+  "plan_premium": "Premium Plan",
+  "price_free": "Free",
+  "price_premium": "$25",
+  "lifetime": " lifetime",
+  "purchase_lifetime": "Purchase lifetime access",
+  "purchase_lifetime_description": "One-time payment for lifetime access to all features.",
+  "authentication": "Authentication",
+  "authentication_required": "Authentication required",
+  "authentication_success": "Authentication successful",
+  "authentication_failed": "Authentication failed",
+  "authentication_error": "Authentication error",
+  "authentication_info": "Please log in to access this feature.",
+  "authentication_info_description": "Your account is managed through Google. If you want to change your email, please contact us.",
+  "seo": {
+    "title": "Anamnes AI | Free Medical AI Analysis | Predictive Healthcare Analytics",
+    "description": "Get a free AI-powered analysis of your medical data with Anamnes AI. Transform raw data into actionable insights for diagnostics, risk stratification, and research. Ideal for healthcare providers and researchers seeking predictive healthcare analytics."
+  },
+  "nav": {
+    "brand": "Anamnes AI",
+    "features": "Features",
+    "pricing": "Pricing",
+    "about": "About Us",
+    "how_it_works": "How It Works",
+    "cta_button": "Start Free Analysis"
+  },
+  "hero": {
+    "headline": "Fast Medical Data Analysis",
+    "subheadline": "Get a free AI-powered review of your medical data — available only for the first 100 submissions this month",
+    "cta_button": "Start My Free Analysis",
+    "risk_reversal": "No credit card required"
+  },
+  "features": {
+    "title": "Unlock Deeper Insights with Anamnes AI",
+    "description": "Go beyond surface-level data.",
+    "item1": {
+      "icon": "brain-circuit",
+      "title": "Advanced Pattern Recognition",
+      "text": "Leverage Anamnes AI's sophisticated algorithms—trained on 10M+ diverse medical datasets."
+    },
+    "item2": {
+      "icon": "clipboard-list",
+      "title": "Predictive & Prescriptive Analytics",
+      "text": "Generate predictive diagnostics, risk stratification reports, and potential treatment recommendations."
+    },
+    "item3": {
+      "icon": "upload-cloud",
+      "title": "Seamless Integration",
+      "text": "No coding required: Easily upload your medical data in PDF, DOC, CSV, XLS, or even JPG formats."
+    }
+  },
+  "how_it_works": {
+    "title": "Get Your Free Diagnostic Report in 3 Simple Steps",
+    "step1": {
+      "title": "Upload Data Securely",
+      "description": "Drag & drop or select your anonymized files (PDF/DOC/CSV/XLS/JPG)."
+    },
+    "step2": {
+      "title": "AI Analyzes",
+      "description": "Anamnes AI processes your data, identifying patterns and anomalies using advanced medical AI analysis."
+    },
+    "step3": {
+      "title": "Receive Insights",
+      "description": "Get your comprehensive free diagnostic report: Key trends, potential risks & actionable next steps."
+    }
+  },
+  "trust_builders": {
+    "title": "Trusted by Healthcare Professionals Worldwide",
+    "description": "Join thousands of healthcare providers and researchers who trust Anamnes AI for their medical data analysis.",
+    "testimonial1": {
+      "quote": "“The insights we gain through our analysis are unparalleled, as our team has significantly reduced the time and effort required to process and interpret complex medical data. By leveraging advanced methodologies and tools, we have been able to streamline the data analysis process, ultimately saving an extraordinary number of hours that would otherwise be spent on manual, time-consuming tasks. This enhanced efficiency not only accelerates our ability to draw meaningful conclusions but also contributes to a more effective and timely understanding of medical phenomena, thereby advancing our research and applications in this critical field.”",
+      "attribution": "Dr. Evelyn Reed, OmniCare Hospital",
+      "location": "Dallas, USA"
+    },
+    "testimonial2": {
+      "quote": "“Anamnes AI has transformed our approach to data analysis.”",
+      "attribution": "Dr. Michel Dupont",
+      "location": "Paris, France"
+    },
+    "testimonial3": {
+      "quote": "“The insights we gain are invaluable.”",
+      "attribution": "Dra. Maria Gonzalez",
+      "location": "Madrid, Spain"
+    },
+    "testimonial4": {
+      "quote": "“The AI-generated reports are incredibly detailed and have helped us make informed decisions quickly.”",
+      "attribution": "Dr. John Lee, Global Health Institute",
+      "location": "Singapore"
+    },
+    "partners_title": "Trusted by Leading Institutions",
+    "partner_alt_text": "Partner Logo"
+  },
+  "cta_section": {
+    "title": "Ready to Improve Your Health?",
+    "description": "Claim your free medical data analysis today with Anamnes AI.",
+    "cta_button": "Start My Free Analysis",
+    "risk_reversal": "No credit card required. One time purchase for Lifetime access."
+  },
+  "competitor_contrast": {
+    "title": "Precision-Focused Medical AI",
+    "text": "Unlike generic AI tools, Anamnes AI is fine-tuned specifically for complex medical data with 99.8% clinical accuracy validation. Get specialized predictive healthcare analytics, not just broad summaries."
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "item1": {
+      "question": "How long does the free analysis take?",
+      "answer": "Typically, the AI analysis completes in 2-5 minutes, depending on the size and complexity of your uploaded medical data."
+    },
+    "item2": {
+      "question": "Is my data secure?",
+      "answer": "Absolutely. We employ bank-grade encryption and adhere to strict data privacy protocols. Ensure data is anonymized before upload."
+    },
+    "item3": {
+      "question": "Can I use the free diagnostic report for research papers or clinical presentations?",
+      "answer": "Yes, the insights generated are designed to be robust and clear, suitable for inclusion in research, presentations, and internal reviews."
+    },
+    "item4": {
+      "question": "What happens after the free analysis?",
+      "answer": "Your free report provides valuable insights. You'll have the option to explore our platform further with flexible plans for ongoing medical AI analysis and predictive healthcare analytics."
+    }
+  },
+  "footer": {
+    "brand": "Anamnes",
+    "copyright": "© {year} Anamnes AI. All rights reserved.",
+    "social_media": {
+      "facebook": "Facebook",
+      "twitter": "Twitter",
+      "linkedin": "LinkedIn",
+      "instagram": "Instagram"
+    },
+    "product": {
+      "title": "Product",
+      "links": {
+        "features": "Features",
+        "pricing": "Pricing",
+        "how_it_works": "How It Works"
+      }
+    },
+    "company": {
+      "title": "Company",
+      "links": {
+        "about_us": "About Us",
+        "careers": "Careers",
+        "support": "Support"
+      }
+    },
+    "legal": {
+      "title": "Legal",
+      "links": {
+        "terms": "Terms of Service",
+        "policy": "Privacy Policy",
+        "complience": "Compliance"
+      }
+    }
+  },
+  "format_support": {
+    "title": "Following formats supported:",
+    "description": "Please upload your documents",
+    "formats": {
+      "added": "PDF, DOCX, TXT, XLSX, CSV, JPG, PNG",
+      "pdf": "PDF",
+      "docx": "DOCX",
+      "txt": "TXT",
+      "xlsx": "XLSX",
+      "csv": "CSV",
+      "jpg": "JPG",
+      "png": "PNG"
+    }
+  },
+  "go_to_dashboard": "Go to Dashboard",
+  "no_documents": "No documents found.",
+  "preparing": "Preparing your document for analysis...",
+  "loading": {
+    "title": "Loading...",
+    "description": "Please wait while we prepare your document for analysis.",
+    "checkingSubscription": "Checking your subscription...",
+    "checkingSubscriptionDescription": "Please wait while we check your subscription status."
+  },
+  "error": {
+    "generic": "An error occurred. Please try again.",
+    "upload": "Error uploading file. Please try again.",
+    "analysis": "Error analyzing file. Please try again.",
+    "subscription": "Error checking subscription. Please try again.",
+    "checkoutSession": "Error creating checkout session. Please try again.",
+    "alreadyPremium": "You are already a premium user.",
+    "subscriptionFetch": "Error fetching subscription data. Please try again.",
+    "subscriptionError": "Error checking subscription status. Please try again."
+  },
+  "success": {
+    "upload": "File uploaded successfully.",
+    "analysis": "Analysis completed successfully."
+  },
+  "info": {
+    "upload": "Upload your documents for analysis.",
+    "analysis": "Get insights from your documents.",
+    "subscription": "Check your subscription status."
+  },
+  "analysis": {
+    "title": "Analysis",
+    "description": "Get insights from your documents.",
+    "newAnalysis": "New Analysis",
+    "analyzeWithAnamnes": "Analyze with Anamnes AI",
+    "analysisHistory": "Analysis History",
+    "analysisDetails": "Analysis Details",
+    "selectDocument": "Select Document",
+    "viewAnalysis": "View Analysis",
+    "detectingDocType": "Detecting document type...",
+    "detectingDescription": "To deliver the most accurate and efficient analysis, our system needs to understand what type of document you're uploading.",
+    "detectedDescription": "We have identified the type of document you uploaded. This helps us tailor the analysis to your specific needs:",
+    "confirmation": "Would you like to analyze this document with AI",
+    "start": "Start Analysis",
+    "tryAnotherFile": "Try Another Document",
+    "results": "Analysis Results",
+    "summary": "Summary",
+    "details": "Details",
+    "detailedAnalysis": "Detailed Analysis",
+    "recommendations": "Recommendations",
+    "reassurance": "Positive Reassurance",
+    "concerns": "Key Concerns",
+    "highlights": "Highlights",
+    "keyFindings": "Key Findings",
+    "specificFindings": "Specific Findings",
+    "relevantMetrics": "Relevant Metrics",
+    "considerations": "Considerations",
+    "dataConsistency": "Data Consistency",
+    "pointsOfClarification": "Points of Clarification",
+    "individualNeeds": "Individual Needs",
+    "potentialInteractions": "Potential Interactions"
+
+  },
+  "premium": {
+    "title": "Premium",
+    "description": "Unlock advanced features and insights with our premium plan.",
+    "upgrade": "Upgrade to Premium",
+    "upgradeToSeeAll": "Upgrade to Premium to see all ",
+    "upgradeToViewDetailedAnalysis": "Upgrade to view detailed analysis and recommendations",
+    "upgradeDescription": "Get unlimited access to all features and updates.",
+    "upgradeNow": "Upgrade Now",
+    "upgradeSuccess": "Successfully upgraded to premium.",
+    "upgradeError": "Error upgrading to premium. Please try again.",
+    "alreadyPremium": "You are already a premium user."
+  },
+  "checkout": {
+    "title": "Checkout",
+    "description": "Complete your purchase to unlock premium features.",
+    "billingDetails": "Billing Details",
+    "paymentMethod": "Payment Method",
+    "confirmPurchase": "Confirm Purchase",
+    "purchaseSuccess": "Purchase completed successfully.",
+    "purchaseError": "Error completing purchase. Please try again.",
+    "subscriptionSuccess": "Subscription created successfully.",
+    "subscriptionError": "Error creating subscription. Please try again."
+  },
+  "chart": {
+    "value": "Value",
+    "description": "This score represents the overall concern and reassurances",
+    "score": {
+      "excellent": "Excellent",
+      "very_good": "Very Good",
+      "good": "Good",
+      "average": "Average",
+      "poor": "Poor",
+      "bad": "Bad"
+    }
+  }
+}
